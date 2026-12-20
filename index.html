@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Node.js — Week 1 Technical Assessment</title>
-  <meta name="description" content="Official technical evaluation platform for Node.js Week 1 covering architecture, modules, asynchronous file system I/O, npm lifecycle, and native HTTP servers.">
+  <title>Database &amp; MongoDB — Week 1 (Assessment 1)</title>
+  <meta name="description" content="Official technical evaluation platform for Week 1 Assessment 1 covering Database Fundamentals, Database Design, MongoDB Schema Design, Normalization, MongoDB CRUD Operations, MongoDB Operators, and Aggregation Pipelines.">
   
   <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -523,6 +523,32 @@
       color: var(--text-navy-900);
       line-height: 1.5;
       margin-bottom: 1.85rem;
+    }
+
+    .question-prompt.has-code {
+      margin-bottom: 0.9rem;
+    }
+
+    .question-code {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      color: var(--text-navy-900);
+      overflow-x: auto;
+      white-space: pre;
+      margin-bottom: 1rem;
+    }
+
+    .question-prompt-suffix {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-navy-900);
+      line-height: 1.5;
+      margin-bottom: 1.65rem;
     }
 
     .options-list {
@@ -1304,8 +1330,8 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             Official Assessment Portal
           </div>
-          <h1>Node.js — Week 1 Technical Assessment</h1>
-          <p>Comprehensive technical evaluation covering Node.js architecture, modules, asynchronous file system I/O, npm package lifecycle, and native HTTP servers.</p>
+          <h1>Database &amp; MongoDB — Week 1 (Assessment 1)</h1>
+          <p>Comprehensive technical evaluation covering Database Fundamentals, Database Design, MongoDB Schema Design, Normalization, MongoDB CRUD Operations, MongoDB Operators, and Aggregation Pipelines.</p>
         </div>
 
         <div class="stats-grid">
@@ -1333,7 +1359,7 @@
             Examination Rules & Instructions
           </h3>
           <ul class="instructions-list">
-            <li>The assessment contains <strong>40 multiple-choice questions</strong> categorized into 5 syllabus sections.</li>
+            <li>The assessment contains <strong>40 multiple-choice questions</strong> categorized into 7 syllabus sections.</li>
             <li>Each correct answer is awarded <strong>2.5 marks</strong>. There is <strong>no negative marking</strong> for wrong or skipped answers.</li>
             <li>A countdown timer of <strong>90:00</strong> starts as soon as you begin. The exam submits automatically at timeout.</li>
             <li>You can jump directly to any question using the 40-question navigation palette or the Previous/Next buttons.</li>
@@ -1367,7 +1393,7 @@
         <div class="container">
           <div class="header-content">
             <div class="header-left">
-              <span class="exam-title-pill">Node.js — Week 1 Assessment</span>
+              <span class="exam-title-pill">Database &amp; MongoDB — Week 1 (Assessment 1)</span>
               <div class="student-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <span id="displayStudentName">Candidate</span>
@@ -1398,7 +1424,7 @@
               <div class="question-card">
                 <div class="question-meta">
                   <div>
-                    <span id="qSectionBadge" class="section-badge">Section 1: Backend and Node.js Fundamentals</span>
+                    <span id="qSectionBadge" class="section-badge">Section 1: Database Fundamentals</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 0.75rem;">
                     <span id="qNumberBadge" class="question-number-badge">Question 1 of 40</span>
@@ -1409,6 +1435,8 @@
                 <h2 id="qPrompt" class="question-prompt">
                   Loading question prompt...
                 </h2>
+                <pre id="qCodeBlock" class="question-code" style="display: none;"><code></code></pre>
+                <p id="qPromptSuffix" class="question-prompt-suffix" style="display: none;"></p>
 
                 <div id="qOptionsList" class="options-list">
                   <!-- Dynamic Options -->
@@ -1527,7 +1555,7 @@
       <div class="result-header">
         <div class="badge badge-primary" style="margin-bottom: 0.75rem;">Official Result Transcript</div>
         <h1>Performance & Evaluation Report</h1>
-        <p>Node.js — Week 1 Technical Assessment • Instant Evaluation</p>
+        <p>Database &amp; MongoDB — Week 1 (Assessment 1) • Instant Evaluation</p>
       </div>
 
       <!-- Realtime EmailJS Notification Status -->
@@ -1586,7 +1614,7 @@
       <div class="topics-card">
         <h3 class="section-title">Topic-wise Performance Analysis</h3>
         <div id="topicsBreakdownContainer">
-          <!-- Populated dynamically with 5 sections -->
+          <!-- Populated dynamically with 7 sections -->
         </div>
       </div>
 
@@ -1662,601 +1690,620 @@
     /**
      * ================================================================
      * 40 TECHNICAL ASSESSMENT QUESTIONS BANK
-     * 5 Curriculum Sections:
-     * 1. Backend and Node.js Fundamentals (Q1–Q8)
-     * 2. Node.js Modules and Built-in Modules (Q9–Q15)
-     * 3. File System and Asynchronous Programming (Q16–Q23)
-     * 4. npm and Environment Configuration (Q24–Q30)
-     * 5. HTTP and Node.js HTTP Server (Q31–Q40)
+     * Database & MongoDB — Week 1 (Assessment 1)
+     * 7 Curriculum Sections:
+     * 1. Database Fundamentals (Q1–Q6)
+     * 2. Database Design (Q7–Q12)
+     * 3. MongoDB Schema Design (Q13–Q18)
+     * 4. Normalization (Q19–Q23)
+     * 5. MongoDB CRUD Operations (Q24–Q29)
+     * 6. MongoDB Operators (Q30–Q34)
+     * 7. Aggregation Pipelines (Q35–Q40)
      * ================================================================
      */
     const SECTIONS = [
-      { id: 1, name: "Backend and Node.js Fundamentals", questionRange: [1, 8], count: 8 },
-      { id: 2, name: "Node.js Modules and Built-in Modules", questionRange: [9, 15], count: 7 },
-      { id: 3, name: "File System and Asynchronous Programming", questionRange: [16, 23], count: 8 },
-      { id: 4, name: "npm and Environment Configuration", questionRange: [24, 30], count: 7 },
-      { id: 5, name: "HTTP and Node.js HTTP Server", questionRange: [31, 40], count: 10 }
+      { id: 1, name: "Database Fundamentals", questionRange: [1, 6], count: 6 },
+      { id: 2, name: "Database Design", questionRange: [7, 12], count: 6 },
+      { id: 3, name: "MongoDB Schema Design", questionRange: [13, 18], count: 6 },
+      { id: 4, name: "Normalization", questionRange: [19, 23], count: 5 },
+      { id: 5, name: "MongoDB CRUD Operations", questionRange: [24, 29], count: 6 },
+      { id: 6, name: "MongoDB Operators", questionRange: [30, 34], count: 5 },
+      { id: 7, name: "Aggregation Pipelines", questionRange: [35, 40], count: 6 }
     ];
 
     const QUESTIONS = [
       // ---------------------------------------------------------------
-      // Section 1: Backend and Node.js Fundamentals (Q1–Q8)
+      // Section 1 – Database Fundamentals (Q1–Q6)
       // ---------------------------------------------------------------
       {
         id: 1,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "What is Node.js primarily defined as?",
+        sectionName: "Database Fundamentals",
+        question: "Which of the following best describes an RDBMS?",
         options: [
-          "A client-side JavaScript UI library designed for single-page web applications",
-          "An open-source, cross-platform JavaScript runtime environment built on Google Chrome's V8 engine",
-          "A relational database management engine optimized for JSON document indexing",
-          "A native browser compiler used to transpile modern JavaScript into binary web assemblies"
+          "Stores data only in JSON format",
+          "Stores data in tables with relationships",
+          "Stores data only in files",
+          "Stores data without any structure"
         ],
         correctAnswer: 1,
-        explanation: "Node.js is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 JavaScript engine that executes JavaScript code outside of a web browser."
+        explanation: "A Relational Database Management System (RDBMS) organizes data into structured tables (relations) consisting of rows and columns, connected through primary and foreign key relationships."
       },
       {
         id: 2,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "Which core architectural model enables Node.js to handle thousands of concurrent client connections with high throughput?",
+        sectionName: "Database Fundamentals",
+        question: "Which database is primarily classified as a document-oriented NoSQL database?",
         options: [
-          "Multi-threaded blocking I/O with operating system process pools",
-          "Single-threaded event loop architecture utilizing non-blocking, asynchronous I/O",
-          "Synchronous multi-core execution pipeline with thread-per-request allocation",
-          "Pre-emptive kernel scheduling where each incoming HTTP request spawns an OS thread"
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "Oracle"
         ],
-        correctAnswer: 1,
-        explanation: "Node.js uses a single-threaded event loop architecture paired with non-blocking I/O operations, allowing it to handle substantial concurrency without the overhead of thread creation and context switching."
+        correctAnswer: 2,
+        explanation: "MongoDB is a document-oriented NoSQL database that stores records as flexible JSON-like (BSON) documents, whereas MySQL, PostgreSQL, and Oracle are relational database systems."
       },
       {
         id: 3,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "Which underlying multi-platform C library provides Node.js with its event loop, thread pool, and cross-platform asynchronous I/O abstraction?",
+        sectionName: "Database Fundamentals",
+        question: "What is the primary difference between SQL and NoSQL databases?",
         options: [
-          "WebKit",
-          "libuv",
-          "Babel Core",
-          "OpenSSL Crypto"
+          "SQL databases cannot store large amounts of data",
+          "NoSQL databases do not support queries",
+          "SQL typically uses relational tables, while NoSQL supports different data models",
+          "NoSQL databases cannot scale"
         ],
-        correctAnswer: 1,
-        explanation: "libuv is the multi-platform C library originally designed for Node.js that powers the event loop, worker thread pool, asynchronous DNS resolution, and file system abstractions."
+        correctAnswer: 2,
+        explanation: "SQL databases store data in structured relational tables with fixed schemas, while NoSQL databases support diverse data models including document, key-value, wide-column, and graph models."
       },
       {
         id: 4,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "How does Google's V8 engine execute JavaScript source code inside the Node.js runtime?",
+        sectionName: "Database Fundamentals",
+        question: "Which type of database workload is commonly associated with OLTP?",
         options: [
-          "It interprets the code line-by-line without compilation",
-          "It transpiles JavaScript into C++ source files which are compiled via GCC",
-          "It compiles JavaScript directly into native machine code using Just-In-Time (JIT) compilation",
-          "It compiles JavaScript into bytecode that runs on the Java Virtual Machine (JVM)"
+          "Generating yearly business reports",
+          "Processing frequent transactions such as task creation and updates",
+          "Analyzing historical sales trends",
+          "Running large-scale business intelligence reports"
         ],
-        correctAnswer: 2,
-        explanation: "Google Chrome's V8 engine compiles JavaScript directly into optimized native machine code prior to execution using sophisticated Just-In-Time (JIT) compilation."
+        correctAnswer: 1,
+        explanation: "Online Transaction Processing (OLTP) workloads handle high volumes of real-time, short transactions such as inserts, updates, and deletes in day-to-day applications."
       },
       {
         id: 5,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "What is the default worker thread pool size maintained by libuv in a standard Node.js instance?",
+        sectionName: "Database Fundamentals",
+        question: "Which ACID property ensures that a transaction is completed entirely or not at all?",
         options: [
-          "1 thread",
-          "2 threads",
-          "4 threads",
-          "16 threads"
+          "Consistency",
+          "Isolation",
+          "Durability",
+          "Atomicity"
         ],
-        correctAnswer: 2,
-        explanation: "By default, libuv allocates a thread pool of 4 worker threads for handling expensive asynchronous tasks such as file system I/O, crypto, and zlib (configurable via UV_THREADPOOL_SIZE)."
+        correctAnswer: 3,
+        explanation: "Atomicity guarantees an 'all-or-nothing' transaction: either every operation inside the transaction succeeds and commits, or all changes are rolled back on failure."
       },
       {
         id: 6,
         sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "What happens when blocking (synchronous) code is executed on the main Node.js thread?",
+        sectionName: "Database Fundamentals",
+        question: "For a task management application, which database choice is most suitable if the application requires flexible document structures and nested task metadata?",
         options: [
-          "Node.js immediately spawns a background thread to execute it without pausing the main thread",
-          "Execution of additional JavaScript is halted, pausing the event loop until the operation finishes",
-          "The browser engine handles subsequent requests in parallel",
-          "Node.js automatically converts the synchronous function into an asynchronous Promise"
+          "MongoDB",
+          "Redis only",
+          "CSV",
+          "Plain text files"
         ],
-        correctAnswer: 1,
-        explanation: "Because Node.js executes JavaScript on a single main thread, any synchronous blocking operation holds the thread and prevents the event loop from servicing any other events, timers, or network requests."
-      },
-      {
-        id: 7,
-        sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "Which top-level global identifier in Node.js corresponds to the 'window' object found in web browsers?",
-        options: [
-          "document",
-          "global",
-          "root",
-          "process.window"
-        ],
-        correctAnswer: 1,
-        explanation: "In Node.js, the top-level global object is 'global' (standardized across modern JavaScript environments as 'globalThis'), whereas in web browser environments it is 'window'."
-      },
-      {
-        id: 8,
-        sectionId: 1,
-        sectionName: "Backend and Node.js Fundamentals",
-        question: "What is the primary function of the Call Stack in the Node.js runtime environment?",
-        options: [
-          "To buffer incoming binary network packets before HTTP routing",
-          "To record and track active function execution frames using a Last-In, First-Out (LIFO) structure",
-          "To store unresolved database query strings awaiting response",
-          "To prioritize background thread operations from the libuv pool"
-        ],
-        correctAnswer: 1,
-        explanation: "The Call Stack is a LIFO (Last-In, First-Out) data structure that tracks function execution contexts. When a function is invoked, its frame is pushed to the stack; when it finishes, it is popped off."
+        correctAnswer: 0,
+        explanation: "MongoDB naturally supports nested objects, arrays, and evolving schemas inside documents, making it ideal for tasks with dynamic metadata."
       },
 
       // ---------------------------------------------------------------
-      // Section 2: Node.js Modules and Built-in Modules (Q9–Q15)
+      // Section 2 – Database Design (Q7–Q12)
       // ---------------------------------------------------------------
+      {
+        id: 7,
+        sectionId: 2,
+        sectionName: "Database Design",
+        question: "In database design, what is an entity?",
+        options: [
+          "A database password",
+          "A real-world object or concept about which data is stored",
+          "A SQL operator",
+          "A database index"
+        ],
+        correctAnswer: 1,
+        explanation: "An entity represents a distinct real-world object, person, place, or concept (such as User, Workspace, or Task) about which attributes and relationships are recorded."
+      },
+      {
+        id: 8,
+        sectionId: 2,
+        sectionName: "Database Design",
+        question: "In a task management system, which of the following is a suitable attribute of a Task entity?",
+        options: [
+          "Database engine",
+          "Task title",
+          "Server IP",
+          "Collection name"
+        ],
+        correctAnswer: 1,
+        explanation: "An attribute describes a property of an entity. 'Task title' directly describes a Task, whereas database engine, server IP, and collection name are infrastructure or storage details."
+      },
       {
         id: 9,
         sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "Which module format is the native, synchronous module system historically standard to Node.js using require() and module.exports?",
+        sectionName: "Database Design",
+        question: "A user can create multiple workspaces, but each workspace has one owner. What is the relationship between User and Workspace based on ownership?",
         options: [
-          "AMD (Asynchronous Module Definition)",
-          "CommonJS",
-          "UMD (Universal Module Definition)",
-          "SystemJS"
+          "One-to-one",
+          "One-to-many",
+          "Many-to-many",
+          "No relationship"
         ],
         correctAnswer: 1,
-        explanation: "CommonJS is the native synchronous module specification adopted by Node.js, utilizing require() for loading modules and module.exports for exposing public APIs."
+        explanation: "Since a single User (one) can own many Workspaces while each Workspace maps back to exactly one owner User, ownership forms a one-to-many (1:N) relationship."
       },
       {
         id: 10,
         sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "Which built-in Node.js module provides cross-platform utilities for resolving, parsing, and normalizing file paths?",
+        sectionName: "Database Design",
+        question: "What does cardinality describe in an ER diagram?",
         options: [
-          "os",
-          "fs",
-          "path",
-          "url"
+          "Number of database servers",
+          "Number of attributes in a table",
+          "How many instances of one entity can relate to another",
+          "Size of a database"
         ],
         correctAnswer: 2,
-        explanation: "The 'path' module provides essential functions such as path.join(), path.resolve(), and path.extname() to safely manipulate file and directory paths across POSIX and Windows operating systems."
+        explanation: "Cardinality specifies the numerical relationship between entity instances (e.g., 1:1, 1:N, M:N) across an association in an Entity-Relationship diagram."
       },
       {
         id: 11,
         sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "Before executing any module code, Node.js wraps it in an invisible function. Which argument list accurately represents this wrapper?",
+        sectionName: "Database Design",
+        question: "Which key uniquely identifies each record in a relational table?",
         options: [
-          "(window, document, console, fetch, process)",
-          "(exports, require, module, __filename, __dirname)",
-          "(app, req, res, next, config)",
-          "(import, export, default, from, as)"
+          "Foreign key",
+          "Primary key",
+          "Composite attribute",
+          "Secondary attribute"
         ],
         correctAnswer: 1,
-        explanation: "Node.js wraps every module in: (function(exports, require, module, __filename, __dirname) { /* module code */ });, scoping local variables to the module rather than polluting the global namespace."
+        explanation: "A Primary Key uniquely identifies every row in a relational table and cannot contain NULL or duplicate values."
       },
       {
         id: 12,
         sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "What does path.join('users', 'admin', '..', 'reports', 'file.txt') evaluate to on a POSIX/Unix environment?",
+        sectionName: "Database Design",
+        question: "In a task management database, the Membership table connects Users and Workspaces. What type of relationship does it represent?",
         options: [
-          "users/admin/reports/file.txt",
-          "users/reports/file.txt",
-          "admin/reports/file.txt",
-          "users/admin/../reports/file.txt"
+          "One-to-one",
+          "One-to-many",
+          "Many-to-many",
+          "No relationship"
         ],
-        correctAnswer: 1,
-        explanation: "path.join() normalizes relative path segments. Resolving '..' moves up from 'admin' into 'users', yielding the normalized path 'users/reports/file.txt'."
-      },
-      {
-        id: 13,
-        sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "Which method from the built-in 'os' module returns an array of objects detailing each logical CPU core and architecture?",
-        options: [
-          "os.cpuInfo()",
-          "os.cpus()",
-          "os.cores()",
-          "os.processors()"
-        ],
-        correctAnswer: 1,
-        explanation: "os.cpus() returns an array containing objects describing each CPU core, including model, speed in MHz, and execution times (user, nice, sys, idle, irq)."
-      },
-      {
-        id: 14,
-        sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "What happens if a developer directly reassigns the 'exports' variable in a module (e.g. exports = function() {})?",
-        options: [
-          "The exported function will be exported correctly as default",
-          "The reassignment breaks the reference link between exports and module.exports, so the function will NOT be exported",
-          "Node.js throws a fatal compile-time SyntaxError",
-          "It overrides the global module registry across the entire application"
-        ],
-        correctAnswer: 1,
-        explanation: "'exports' is simply a local reference pointing to the object 'module.exports'. Reassigning 'exports' directly severs that reference, leaving 'module.exports' intact and unmodified."
-      },
-      {
-        id: 15,
-        sectionId: 2,
-        sectionName: "Node.js Modules and Built-in Modules",
-        question: "Which built-in module provides the EventEmitter class that underpins Node.js's event-driven architecture?",
-        options: [
-          "stream",
-          "events",
-          "dispatcher",
-          "listener"
-        ],
-        correctAnswer: 1,
-        explanation: "The 'events' module provides the EventEmitter class. Nearly all objects in Node.js that emit events (like HTTP servers, streams, and sockets) are instances or extensions of EventEmitter."
+        correctAnswer: 2,
+        explanation: "A User can join many Workspaces and a Workspace can include many Users. A junction/join table such as Membership resolves this many-to-many (M:N) relationship."
       },
 
       // ---------------------------------------------------------------
-      // Section 3: File System and Asynchronous Programming (Q16–Q23)
+      // Section 3 – MongoDB Schema Design (Q13–Q18)
       // ---------------------------------------------------------------
+      {
+        id: 13,
+        sectionId: 3,
+        sectionName: "MongoDB Schema Design",
+        question: "What is the default primary identifier field in a MongoDB document?",
+        options: [
+          "id",
+          "_id",
+          "primaryKey",
+          "objectId"
+        ],
+        correctAnswer: 1,
+        explanation: "Every document stored in a MongoDB collection automatically requires a unique '_id' field that acts as its primary key (defaulting to an ObjectId if omitted)."
+      },
+      {
+        id: 14,
+        sectionId: 3,
+        sectionName: "MongoDB Schema Design",
+        question: "What is BSON in MongoDB?",
+        options: [
+          "A relational database language",
+          "A binary representation of JSON-like documents",
+          "A database indexing algorithm",
+          "A server-side programming language"
+        ],
+        correctAnswer: 1,
+        explanation: "BSON (Binary JSON) is a binary-encoded serialization format used by MongoDB to store documents efficiently while supporting additional data types such as Date and ObjectId."
+      },
+      {
+        id: 15,
+        sectionId: 3,
+        sectionName: "MongoDB Schema Design",
+        question: "When is embedding generally a good choice in MongoDB?",
+        options: [
+          "When related data is frequently accessed together and has bounded growth",
+          "When data grows infinitely",
+          "When data must always be shared independently",
+          "When every document must have a separate collection"
+        ],
+        correctAnswer: 0,
+        explanation: "Embedding works best when child data belongs strictly to a parent, is read together in a single query, and stays small and bounded within the 16 MB document limit."
+      },
       {
         id: 16,
         sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "What standard argument pattern do traditional asynchronous Node.js callback functions follow?",
+        sectionName: "MongoDB Schema Design",
+        question: "A task has thousands of comments that grow continuously. Which schema design is generally more suitable?",
         options: [
-          "(data, status, error)",
-          "(error, result)",
-          "(success, payload)",
-          "(resolve, reject)"
+          "Embed all comments inside the task document",
+          "Store comments in a separate collection and reference the task",
+          "Store comments as database indexes",
+          "Store all comments in one string"
         ],
         correctAnswer: 1,
-        explanation: "Node.js adheres to the 'error-first callback' convention (also known as the Node-style callback): the first parameter is reserved for an Error object (null if successful), followed by result data."
+        explanation: "Unbounded arrays can bloat documents and hit MongoDB's 16 MB BSON document size limit. Storing comments in their own collection with a task reference scales cleanly."
       },
       {
         id: 17,
         sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "When invoking fs.readFile('notes.txt', (err, data) => {}) without specifying an encoding, what data type is received by the 'data' parameter?",
+        sectionName: "MongoDB Schema Design",
+        question: "Which relationship is commonly represented using references in MongoDB?",
         options: [
-          "A UTF-8 String",
-          "A Buffer instance containing raw binary data",
-          "A JSON Array of character bytes",
-          "A Readable File Stream"
+          "A small fixed address object inside a user",
+          "A task containing a large, independently managed comment history",
+          "A task containing a fixed color configuration",
+          "A product containing a small fixed measurement object"
         ],
         correctAnswer: 1,
-        explanation: "When no encoding (e.g., 'utf-8') is specified in fs.readFile(), Node.js returns the raw file contents as a Buffer object."
+        explanation: "Large, unbounded, or independently queried/managed datasets like a growing comment history should be separated into their own collection using references."
       },
       {
         id: 18,
         sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "Which method in the built-in 'fs' module is used to asynchronously delete/remove a file from the file system?",
+        sectionName: "MongoDB Schema Design",
+        question: "In a many-to-many relationship between Users and Workspaces, what is a common MongoDB modeling approach?",
         options: [
-          "fs.removeFile()",
-          "fs.delete()",
-          "fs.unlink()",
-          "fs.purge()"
+          "Create a Membership collection",
+          "Store all users in a single string",
+          "Delete the workspace after adding a user",
+          "Use only one document for the entire database"
         ],
-        correctAnswer: 2,
-        explanation: "fs.unlink() (or fs.promises.unlink()) is the standard POSIX-derived method in Node.js used to asynchronously delete a file or symbolic link."
+        correctAnswer: 0,
+        explanation: "Creating a dedicated Membership collection (storing userId, workspaceId, role, and join metadata) avoids unbounded arrays and cleanly models many-to-many links."
       },
+
+      // ---------------------------------------------------------------
+      // Section 4 – Normalization (Q19–Q23)
+      // ---------------------------------------------------------------
       {
         id: 19,
-        sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "Why is the use of synchronous file operations like fs.readFileSync() considered an anti-pattern in high-concurrency production servers?",
+        sectionId: 4,
+        sectionName: "Normalization",
+        question: "What is the primary purpose of database normalization?",
         options: [
-          "They permanently corrupt file permissions on disk",
-          "They block the single-threaded event loop, preventing all concurrent network requests from being processed until disk I/O completes",
-          "They cause memory leaks by disabling garbage collection during the read",
-          "They cannot read files larger than 1 kilobyte"
+          "Increase duplicate data",
+          "Reduce redundancy and improve data integrity",
+          "Eliminate primary keys",
+          "Increase database size"
         ],
         correctAnswer: 1,
-        explanation: "Synchronous file operations block the single JavaScript execution thread. While the server waits for the physical disk read, all incoming HTTP connections and timer events are completely stalled."
+        explanation: "Normalization systematically structures relational tables to eliminate redundant data storage and prevent insertion, update, and deletion anomalies."
       },
       {
         id: 20,
-        sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "Which 'fs' method asynchronously appends specified data to a file, automatically creating the file if it does not already exist?",
+        sectionId: 4,
+        sectionName: "Normalization",
+        question: "Which normal form requires each attribute to contain atomic values?",
         options: [
-          "fs.appendFile()",
-          "fs.insertEnd()",
-          "fs.concatFile()",
-          "fs.pushFile()"
+          "1NF",
+          "2NF",
+          "3NF",
+          "BCNF only"
         ],
         correctAnswer: 0,
-        explanation: "fs.appendFile(path, data[, options], callback) asynchronously appends data to a file, creating the target file if it does not already exist."
+        explanation: "First Normal Form (1NF) requires that every column hold atomic (indivisible) values with no repeating groups or multi-valued attributes in a single cell."
       },
       {
         id: 21,
-        sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "How can modern Node.js developers utilize Promise-based file system operations to write clean async/await syntax?",
+        sectionId: 4,
+        sectionName: "Normalization",
+        question: "A table is in 2NF when it is in 1NF and has no:",
         options: [
-          "By importing require('fs/async')",
-          "By importing require('fs/promises') or require('fs').promises",
-          "By wrapping all fs callbacks inside JSON.parse()",
-          "Native Promises are not supported by the Node.js file system API"
+          "Primary key",
+          "Foreign key",
+          "Partial dependency on a candidate key",
+          "Attributes"
         ],
-        correctAnswer: 1,
-        explanation: "Node.js provides a native Promise-based API for the file system via require('fs/promises') or require('fs').promises, enabling clean async/await syntax."
+        correctAnswer: 2,
+        explanation: "Second Normal Form (2NF) builds on 1NF by ensuring every non-prime attribute is fully functionally dependent on the entire candidate key, removing partial dependencies."
       },
       {
         id: 22,
-        sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "In what order does process.nextTick() execute relative to standard event loop phases like setTimeout timers?",
+        sectionId: 4,
+        sectionName: "Normalization",
+        question: "Which normal form removes transitive dependencies of non-key attributes on candidate keys?",
         options: [
-          "After all timers, I/O callbacks, and check phases have completed",
-          "Immediately after the currently running operation completes, before the event loop advances to the next phase",
-          "Only when the operating system kernel is idle",
-          "In parallel on a separate libuv worker thread"
+          "1NF",
+          "2NF",
+          "3NF",
+          "4NF"
         ],
-        correctAnswer: 1,
-        explanation: "process.nextTick() queues a callback onto the microtask/nextTick queue, which is completely emptied immediately following the current execution frame before advancing the event loop to any other phase."
+        correctAnswer: 2,
+        explanation: "Third Normal Form (3NF) eliminates transitive dependencies, ensuring non-key attributes depend only on candidate keys and not on other non-key attributes."
       },
       {
         id: 23,
-        sectionId: 3,
-        sectionName: "File System and Asynchronous Programming",
-        question: "Which timing function is specifically designed to execute a callback in the 'Check' phase of the event loop, immediately following the I/O poll phase?",
+        sectionId: 4,
+        sectionName: "Normalization",
+        question: "What is an update anomaly?",
         options: [
-          "setTimeout(fn, 0)",
-          "setImmediate()",
-          "process.yield()",
-          "setInterval()"
+          "A database backup failure",
+          "An inconsistency caused by updating duplicated data in multiple places",
+          "A query execution error",
+          "A missing database connection"
         ],
         correctAnswer: 1,
-        explanation: "setImmediate() schedules a callback to run during the Check phase of the event loop, which executes right after the Poll phase handles pending I/O events."
+        explanation: "When data is duplicated across multiple rows, modifying only some copies while missing others leaves the database in an inconsistent state—known as an update anomaly."
       },
 
       // ---------------------------------------------------------------
-      // Section 4: npm and Environment Configuration (Q24–Q30)
+      // Section 5 – MongoDB CRUD Operations (Q24–Q29)
       // ---------------------------------------------------------------
       {
         id: 24,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "Which CLI command initializes a new Node.js project and generates a default package.json without interactive terminal prompts?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Which MongoDB method retrieves all documents matching a condition?",
         options: [
-          "npm start --all",
-          "npm init -y",
-          "npm create-node",
-          "node --init-package"
+          "insertMany()",
+          "find()",
+          "updateOne()",
+          "deleteOne()"
         ],
         correctAnswer: 1,
-        explanation: "'npm init -y' (or 'npm init --yes') automatically populates and writes a valid package.json using standard sensible default configuration values without prompting for user input."
+        explanation: "db.collection.find(query, projection) returns a cursor to all documents matching the specified filter criteria."
       },
       {
         id: 25,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "In package.json, what is the crucial difference between 'dependencies' and 'devDependencies'?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Which method inserts multiple documents into a collection?",
         options: [
-          "dependencies are hosted on GitHub while devDependencies are hosted on npmjs.org",
-          "dependencies are required to run the application in production; devDependencies are only needed for local development, building, and testing",
-          "devDependencies are automatically bundled into production Docker containers",
-          "dependencies only accept JavaScript modules while devDependencies only accept TypeScript modules"
+          "insertOne()",
+          "insertMany()",
+          "findOne()",
+          "updateMany()"
         ],
         correctAnswer: 1,
-        explanation: "'dependencies' are packages required by your application in production (e.g., Express, pg, dotenv), whereas 'devDependencies' are tools strictly needed during development (e.g., nodemon, Jest, ESLint)."
+        explanation: "db.collection.insertMany([...]) inserts an array of multiple documents into a collection in a single operation."
       },
       {
         id: 26,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "In semantic versioning (semver), what does the caret symbol (^) signify in a dependency version specified as ^3.5.2?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Which method updates only the first document matching the filter?",
         options: [
-          "Permit automatic updates to major version 4.0.0",
-          "Permit compatible updates to minor and patch releases without changing the major version (>= 3.5.2 and < 4.0.0)",
-          "Permit only patch updates (e.g., 3.5.3)",
-          "Pin the dependency strictly to version 3.5.2 with zero updates allowed"
+          "updateOne()",
+          "updateMany()",
+          "replaceMany()",
+          "modifyAll()"
         ],
-        correctAnswer: 1,
-        explanation: "The caret symbol (^) allows npm to install minor and patch updates as long as the major version digit does not change, assuring backwards-compatible updates."
+        correctAnswer: 0,
+        explanation: "db.collection.updateOne(filter, update) modifies only the single first document that matches the filter criteria, even if multiple documents match."
       },
       {
         id: 27,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "What is the primary role of the package-lock.json file in a professional Node.js codebase?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Consider the following query:",
+        code: "db.tasks.find({}, { title: 1, status: 1, _id: 0 })",
+        questionSuffix: "What does it do?",
         options: [
-          "To securely encrypt environment passwords and secrets before deployment",
-          "To lock and record the exact dependency tree and resolved package versions, guaranteeing reproducible builds across environments",
-          "To prevent unauthorized developers from modifying the source code files",
-          "To configure SSL certificates and HTTPS handshake options"
+          "Deletes title and status",
+          "Returns only title and status, excluding _id",
+          "Updates title and status",
+          "Sorts tasks by title"
         ],
         correctAnswer: 1,
-        explanation: "package-lock.json records the exact versions, integrity hashes, and dependency trees resolved during npm install, ensuring completely deterministic and reproducible installations across developer machines and production servers."
+        explanation: "The second argument to find() is the projection document: setting title: 1 and status: 1 includes those fields, while _id: 0 explicitly suppresses the default _id field."
       },
       {
         id: 28,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "After calling require('dotenv').config(), how do you access an environment variable named DB_PORT in your Node.js application?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Which MongoDB method deletes all documents matching a filter?",
         options: [
-          "env.get('DB_PORT')",
-          "process.env.DB_PORT",
-          "global.env.DB_PORT",
-          "window.process.DB_PORT"
+          "deleteOne()",
+          "removeOne()",
+          "deleteMany()",
+          "dropDatabase()"
         ],
-        correctAnswer: 1,
-        explanation: "The dotenv package reads key-value pairs from the .env file and assigns them to the built-in process.env global object, accessible via process.env.KEY_NAME."
+        correctAnswer: 2,
+        explanation: "db.collection.deleteMany(filter) removes every document in the collection that matches the given filter criteria."
       },
       {
         id: 29,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "Why should both .env and node_modules/ always be included in the .gitignore file?",
+        sectionId: 5,
+        sectionName: "MongoDB CRUD Operations",
+        question: "Which query sorts tasks by creation date in descending order?",
         options: [
-          "Git crashes if files contain underscores or leading periods",
-          ".env holds sensitive production secrets/passwords and node_modules is heavy and easily restored via npm install",
-          "npm prohibits starting the server if node_modules is tracked in Git history",
-          "Cloud deployment providers automatically delete repositories containing local modules"
+          "db.tasks.find().sort({ createdAt: 1 })",
+          "db.tasks.find().sort({ createdAt: -1 })",
+          "db.tasks.sort({ createdAt: 0 })",
+          "db.tasks.find().orderBy({ createdAt: -1 })"
         ],
         correctAnswer: 1,
-        explanation: "Committing .env can expose critical API keys, database credentials, and secrets publicly. Committing node_modules causes repository bloat because all dependencies can be cleanly reproduced using 'npm install' via package-lock.json."
-      },
-      {
-        id: 30,
-        sectionId: 4,
-        sectionName: "npm and Environment Configuration",
-        question: "Which npm install flag adds a library specifically to the devDependencies section of package.json?",
-        options: [
-          "--save-prod",
-          "--save-dev (or -D)",
-          "--save-global",
-          "--save-optional"
-        ],
-        correctAnswer: 1,
-        explanation: "Passing '--save-dev' or the shorthand '-D' to 'npm install <package>' installs the module and records it under 'devDependencies' in package.json."
+        explanation: "In MongoDB, passing 1 to .sort() sorts in ascending order, while -1 sorts in descending order (newest first for timestamps)."
       },
 
       // ---------------------------------------------------------------
-      // Section 5: HTTP and Node.js HTTP Server (Q31–Q40)
+      // Section 6 – MongoDB Operators (Q30–Q34)
       // ---------------------------------------------------------------
       {
-        id: 31,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which method from the built-in 'http' module instantiates an HTTP server instance?",
+        id: 30,
+        sectionId: 6,
+        sectionName: "MongoDB Operators",
+        question: "Which operator checks whether a field's value belongs to a specified array of values?",
         options: [
-          "http.startServer()",
-          "http.createServer()",
-          "http.newServer()",
-          "http.listenServer()"
+          "$set",
+          "$in",
+          "$push",
+          "$pull"
         ],
         correctAnswer: 1,
-        explanation: "http.createServer([options][, requestListener]) is the native method used to construct and return a new instance of http.Server."
+        explanation: "The $in query operator selects documents where the value of a field equals any value in the provided array."
+      },
+      {
+        id: 31,
+        sectionId: 6,
+        sectionName: "MongoDB Operators",
+        question: "Which operator is used to combine multiple conditions where at least one must be true?",
+        options: [
+          "$and",
+          "$or",
+          "$not",
+          "$nor"
+        ],
+        correctAnswer: 1,
+        explanation: "The $or logical operator performs a logical OR operation on an array of two or more expressions and matches documents satisfying at least one expression."
       },
       {
         id: 32,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "In the request listener callback http.createServer((req, res) => {}), what architectural constructs do 'req' and 'res' represent?",
+        sectionId: 6,
+        sectionName: "MongoDB Operators",
+        question: "What does the $set operator do in an update operation?",
         options: [
-          "'req' is an incoming Readable Stream (http.IncomingMessage) and 'res' is an outgoing Writable Stream (http.ServerResponse)",
-          "'req' is a static JSON object and 'res' is an HTML string buffer",
-          "Both 'req' and 'res' are synchronous array buffers created by V8",
-          "'req' represents the client MAC address and 'res' represents the DNS routing table"
+          "Deletes a field",
+          "Adds or updates a field's value",
+          "Sorts documents",
+          "Creates a collection"
         ],
-        correctAnswer: 0,
-        explanation: "In Node.js HTTP servers, the 'req' object is an instance of http.IncomingMessage (a Readable stream), while 'res' is an instance of http.ServerResponse (a Writable stream)."
+        correctAnswer: 1,
+        explanation: "The $set update operator replaces the value of a field with the specified value, or creates the field if it does not yet exist in the document."
       },
       {
         id: 33,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which property on the incoming request object ('req') holds the request path and query string (e.g. '/api/users?sort=asc')?",
+        sectionId: 6,
+        sectionName: "MongoDB Operators",
+        question: "Which operator adds an element to an existing array?",
         options: [
-          "req.path",
-          "req.url",
-          "req.route",
-          "req.uri"
+          "$pull",
+          "$unset",
+          "$push",
+          "$inc"
         ],
-        correctAnswer: 1,
-        explanation: "In Node's native 'http' module, 'req.url' returns the full request URL string following the domain/port, including the path and any search query parameters."
+        correctAnswer: 2,
+        explanation: "The $push array update operator appends a specified value to an array field (and creates the array if the field is absent)."
       },
       {
         id: 34,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "What is the critical purpose of invoking res.end() inside an HTTP request handler?",
+        sectionId: 6,
+        sectionName: "MongoDB Operators",
+        question: "Consider the following query:",
+        code: "db.tasks.updateOne(\n  { _id: 101 },\n  { $pull: { tags: \"urgent\" } }\n)",
+        questionSuffix: "What does $pull do here?",
         options: [
-          "It forcibly crashes the Node.js server to prevent memory leaks",
-          "It signals to the server and client that all headers and body content have been transmitted, finalizing the HTTP response",
-          "It clears the browser cache and session cookies",
-          "It restarts the libuv event loop timer"
+          "Adds \"urgent\" to tags",
+          "Removes matching \"urgent\" elements from tags",
+          "Deletes the entire task",
+          "Creates a new tags array"
         ],
         correctAnswer: 1,
-        explanation: "res.end() signals to the underlying stream that no more data will be written to the response. Without calling res.end(), the client connection will hang indefinitely waiting for completion."
+        explanation: "The $pull operator removes from an existing array all instances of a value or values matching the specified condition—in this case removing \"urgent\" from tags."
       },
+
+      // ---------------------------------------------------------------
+      // Section 7 – Aggregation Pipelines (Q35–Q40)
+      // ---------------------------------------------------------------
       {
         id: 35,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which method on the response object allows setting the HTTP status code and response headers in a single call?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "What is the primary purpose of the $match stage?",
         options: [
-          "res.sendHeaders(200, { 'Content-Type': 'application/json' })",
-          "res.writeHead(200, { 'Content-Type': 'application/json' })",
-          "res.headerWrite(200, 'application/json')",
-          "res.setStatusAndHeaders(200, { ... })"
+          "Filter documents based on conditions",
+          "Insert new documents",
+          "Delete collections",
+          "Create indexes"
         ],
-        correctAnswer: 1,
-        explanation: "res.writeHead(statusCode[, statusMessage][, headers]) sends the HTTP status code and headers to the client in a single call before writing the response body."
+        correctAnswer: 0,
+        explanation: "The $match stage filters the document stream so that only documents matching the specified query conditions pass to the next pipeline stage."
       },
       {
         id: 36,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which standard HTTP status code should be returned when a requested route or endpoint cannot be found on the server?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "Which aggregation stage is used to group documents based on a specified field?",
         options: [
-          "200 OK",
-          "301 Moved Permanently",
-          "404 Not Found",
-          "500 Internal Server Error"
+          "$sort",
+          "$group",
+          "$project",
+          "$limit"
         ],
-        correctAnswer: 2,
-        explanation: "HTTP 404 Not Found is the standard client error response code indicating that the server cannot locate the requested URI representation."
+        correctAnswer: 1,
+        explanation: "The $group stage groups input documents by a specified _id expression and applies accumulator expressions (like $sum, $avg, $count) to each group."
       },
       {
         id: 37,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "How is an incoming JSON POST request payload parsed in a pure, native Node.js HTTP server without external middleware?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "What does the $project stage do?",
         options: [
-          "By accessing req.body directly upon arrival",
-          "By listening to 'data' stream events to accumulate byte chunks, then listening to the 'end' event to concatenate and JSON.parse() the complete buffer",
-          "By invoking req.getPayloadSync()",
-          "Native Node.js HTTP servers do not support reading POST request bodies"
+          "Defines which fields to include, exclude or calculate",
+          "Deletes all documents",
+          "Joins two collections",
+          "Groups documents automatically"
         ],
-        correctAnswer: 1,
-        explanation: "Because req is a Readable stream, chunked request payloads arrive over time. Developers collect chunks via req.on('data', chunk => buffer.push(chunk)) and process the combined buffer upon req.on('end', () => ...)."
+        correctAnswer: 0,
+        explanation: "The $project stage reshapes each document in the pipeline by specifying which existing fields to keep or suppress and defining new computed fields."
       },
       {
         id: 38,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which HTTP method is semantically intended for sending data to the server to create a new resource?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "Which aggregation stage is commonly used to join documents from another collection?",
         options: [
-          "GET",
-          "POST",
-          "HEAD",
-          "OPTIONS"
+          "$unwind",
+          "$bucket",
+          "$lookup",
+          "$limit"
         ],
-        correctAnswer: 1,
-        explanation: "The HTTP POST method submits an entity to the specified resource, frequently causing a change in state or the creation of a new resource (conventionally returning status 201 Created)."
+        correctAnswer: 2,
+        explanation: "The $lookup stage performs a left outer join with another collection in the same database to filter in matching documents."
       },
       {
         id: 39,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "Which method starts the HTTP server listening for incoming connections on a designated TCP port?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "Consider this aggregation pipeline:",
+        code: "db.tasks.aggregate([\n  { $group: {\n      _id: \"$status\",\n      totalTasks: { $sum: 1 }\n  }}\n])",
+        questionSuffix: "What is the output?",
         options: [
-          "server.bind(3000)",
-          "server.listen(3000, callback)",
-          "server.start(3000)",
-          "server.open(3000)"
+          "Total number of users",
+          "Number of tasks grouped by status",
+          "Tasks sorted by status",
+          "All tasks deleted by status"
         ],
         correctAnswer: 1,
-        explanation: "server.listen(port[, host][, callback]) binds the HTTP server to the specified TCP port and IP interface, beginning connection ingestion."
+        explanation: "$group groups tasks by each distinct \"$status\" value and uses { $sum: 1 } to count how many task documents belong to each status."
       },
       {
         id: 40,
-        sectionId: 5,
-        sectionName: "HTTP and Node.js HTTP Server",
-        question: "What HTTP header must be included in the server response to instruct the client that the transmitted payload is formatted as JSON?",
+        sectionId: 7,
+        sectionName: "Aggregation Pipelines",
+        question: "What is the purpose of $facet in MongoDB aggregation?",
         options: [
-          "'Accept': 'text/plain'",
-          "'Content-Type': 'application/json'",
-          "'Payload-Format': 'json/object'",
-          "'Type': 'application/javascript'"
+          "Execute multiple independent aggregation pipelines on the same input documents",
+          "Delete multiple collections",
+          "Create a compound index",
+          "Convert BSON into SQL"
         ],
-        correctAnswer: 1,
-        explanation: "The 'Content-Type: application/json' header specifies the MIME type of the response payload, enabling client browsers and HTTP libraries to parse the response as JSON."
+        correctAnswer: 0,
+        explanation: "The $facet stage processes multiple sub-pipelines concurrently within a single stage on the same set of input documents—useful for faceted search and multi-metric dashboards."
       }
     ];
 
@@ -2304,6 +2351,8 @@
       qSectionBadge: document.getElementById('qSectionBadge'),
       qNumberBadge: document.getElementById('qNumberBadge'),
       qPrompt: document.getElementById('qPrompt'),
+      qCodeBlock: document.getElementById('qCodeBlock'),
+      qPromptSuffix: document.getElementById('qPromptSuffix'),
       qOptionsList: document.getElementById('qOptionsList'),
       btnPrevQ: document.getElementById('btnPrevQ'),
       btnNextQ: document.getElementById('btnNextQ'),
@@ -2349,9 +2398,18 @@
 
     /**
      * ================================================================
-     * SCREEN NAVIGATION
+     * UTILITIES & SCREEN NAVIGATION
      * ================================================================
      */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function showScreen(screenKey) {
       Object.keys(screens).forEach(key => {
         if (key === screenKey) {
@@ -2439,6 +2497,22 @@
       dom.qNumberBadge.textContent = "Question " + (index + 1) + " of " + QUESTIONS.length;
       dom.qPrompt.textContent = q.question;
 
+      if (q.code) {
+        dom.qPrompt.classList.add('has-code');
+        dom.qCodeBlock.querySelector('code').textContent = q.code;
+        dom.qCodeBlock.style.display = 'block';
+      } else {
+        dom.qPrompt.classList.remove('has-code');
+        dom.qCodeBlock.style.display = 'none';
+      }
+
+      if (q.questionSuffix) {
+        dom.qPromptSuffix.textContent = q.questionSuffix;
+        dom.qPromptSuffix.style.display = 'block';
+      } else {
+        dom.qPromptSuffix.style.display = 'none';
+      }
+
       dom.qOptionsList.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
       const selectedOption = STATE.userAnswers[q.id];
@@ -2452,7 +2526,7 @@
 
         card.innerHTML = 
           '<div class="option-letter">' + letters[optIdx] + '</div>' +
-          '<div class="option-text">' + optText + '</div>';
+          '<div class="option-text">' + escapeHtml(optText) + '</div>';
 
         card.addEventListener('click', () => {
           selectAnswer(q.id, optIdx);
@@ -2643,7 +2717,7 @@
 
       return {
         studentName: STATE.studentName,
-        examTitle: "Node.js — Week 1 Technical Assessment",
+        examTitle: "Database & MongoDB — Week 1 (Assessment 1)",
         totalQuestions: QUESTIONS.length,
         correctCount: correctCount,
         incorrectCount: incorrectCount,
@@ -2695,7 +2769,7 @@
         row.className = "topic-row";
         row.innerHTML = 
           '<div class="topic-meta">' +
-            '<span class="topic-name">' + sec.name + '</span>' +
+            '<span class="topic-name">' + escapeHtml(sec.name) + '</span>' +
             '<span class="topic-score">' + sec.correct + '/' + sec.total + ' Correct (' + sec.marksObtained.toFixed(1) + '/' + sec.maxMarks.toFixed(1) + ' Marks) — <strong>' + sec.percentage + '%</strong></span>' +
           '</div>' +
           '<div class="topic-progress-track">' +
@@ -2704,6 +2778,9 @@
         dom.topicsBreakdownContainer.appendChild(row);
       });
 
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+      });
       renderQuestionReviewList(res.questionBreakdown, "all");
     }
 
@@ -2749,25 +2826,34 @@
           optionsHtml += 
             '<div class="' + optClass + '">' +
               '<div class="option-letter" style="width: 24px; height: 24px; font-size: 0.75rem;">' + letters[optIdx] + '</div>' +
-              '<div style="flex: 1;">' + optText + '</div>' +
+              '<div style="flex: 1;">' + escapeHtml(optText) + '</div>' +
               badgeText +
             '</div>';
         });
 
+        const codeHtml = q.code
+          ? '<pre class="question-code"><code>' + escapeHtml(q.code) + '</code></pre>'
+          : '';
+        const suffixHtml = q.questionSuffix
+          ? '<div style="font-size: 1rem; font-weight: 600; color: var(--text-navy-900); margin-bottom: 1.15rem;">' + escapeHtml(q.questionSuffix) + '</div>'
+          : '';
+
         card.innerHTML = 
           '<div class="review-card-header">' +
-            '<div><span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Q' + q.id + ' • ' + q.sectionName + '</span></div>' +
+            '<div><span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Q' + q.id + ' • ' + escapeHtml(q.sectionName) + '</span></div>' +
             '<div>' + statusBadge + '</div>' +
           '</div>' +
-          '<div style="font-size: 1.05rem; font-weight: 600; color: var(--text-navy-900); margin-bottom: 1.25rem;">' +
-            q.id + '. ' + q.question +
+          '<div style="font-size: 1.05rem; font-weight: 600; color: var(--text-navy-900); margin-bottom: ' + (q.code ? '0.85rem' : '1.25rem') + ';">' +
+            q.id + '. ' + escapeHtml(q.question) +
           '</div>' +
+          codeHtml +
+          suffixHtml +
           '<div class="review-options">' +
             optionsHtml +
           '</div>' +
           '<div class="review-explanation">' +
             '<strong>Technical Explanation:</strong>' +
-            q.explanation +
+            escapeHtml(q.explanation) +
           '</div>';
 
         dom.reviewList.appendChild(card);
@@ -2807,7 +2893,7 @@
         name: results.studentName,
         to_name: "Examiner",
         from_name: results.studentName,
-        message: "Node.js Week 1 Assessment Results:\n" +
+        message: "Database & MongoDB — Week 1 (Assessment 1) Results:\n" +
                  "Candidate: " + results.studentName + "\n" +
                  "Score: " + results.marksObtained.toFixed(1) + " / 100 (" + results.percentage.toFixed(1) + "%)\n" +
                  "Status: " + (results.isPassed ? "PASSED" : "FAILED") + "\n" +
@@ -2882,6 +2968,13 @@
         }
       });
 
+      dom.studentNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          dom.btnStartExam.click();
+        }
+      });
+
       // Prev & Next Buttons
       dom.btnPrevQ.addEventListener('click', () => {
         if (STATE.currentQuestionIndex > 0) {
@@ -2920,10 +3013,10 @@
 
       // Review Filter Buttons
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          e.target.classList.add('active');
-          const filter = e.target.getAttribute('data-filter');
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
           if (STATE.evaluatedResults) {
             renderQuestionReviewList(STATE.evaluatedResults.questionBreakdown, filter);
           }

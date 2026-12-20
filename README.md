@@ -1,12 +1,12 @@
 # TechMavericsTests
 
-A complete, professional online examination website for **Node.js — Week 1 Technical Assessment**, built using clean HTML5, CSS3, and vanilla JavaScript in a single, lightweight static architecture.
+A complete, professional online examination website for **Database & MongoDB — Week 1 (Assessment 1)**, built using clean HTML5, CSS3, and vanilla JavaScript in a single, lightweight static architecture.
 
 ---
 
 ## 📋 Assessment Overview
 
-- **Title:** Node.js — Week 1 Technical Assessment
+- **Title:** Database & MongoDB — Week 1 (Assessment 1)
 - **Total Questions:** 40 Multiple-Choice Questions
 - **Total Marks:** 100 Marks (2.5 marks per correct answer)
 - **Time Limit:** 90 Minutes (5400 seconds) live countdown
@@ -18,50 +18,40 @@ A complete, professional online examination website for **Node.js — Week 1 Tec
 
 ## 📚 Curriculum & Section Breakdown
 
-The 40 questions are organized into 5 core technical modules:
+The 40 questions are organized into 7 core technical sections:
 
-1. **Backend and Node.js Fundamentals (Q1–Q8):**
-   - V8 JavaScript Engine & JIT machine code compilation
-   - Single-threaded event loop architecture & non-blocking I/O
-   - `libuv` cross-platform asynchronous I/O and worker thread pool
-   - Synchronous vs. asynchronous execution blocking mechanics
-   - Call stack LIFO structure and `global` / `globalThis` scope
+1. **Database Fundamentals (Q1–Q6):**
+   - RDBMS table-based relationships and document-oriented NoSQL (`MongoDB`)
+   - SQL vs. NoSQL data modeling differences
+   - OLTP transactional workloads
+   - ACID Atomicity guarantees and choosing MongoDB for flexible task metadata
 
-2. **Node.js Modules and Built-in Modules (Q9–Q15):**
-   - CommonJS module specification (`require` and `module.exports`)
-   - Module wrapper function parameters: `(exports, require, module, __filename, __dirname)`
-   - Built-in `path` module (`path.join()`, `path.resolve()`)
-   - Built-in `os` module (`os.cpus()`, platform telemetry)
-   - `exports` vs. `module.exports` object binding references
-   - Event-driven architecture with `events.EventEmitter`
+2. **Database Design (Q7–Q12):**
+   - Entities, attributes, and ER diagram cardinality
+   - Primary keys vs. foreign keys
+   - One-to-many ownership (`User` -> `Workspace`) and many-to-many join tables (`Membership`)
 
-3. **File System and Asynchronous Programming (Q16–Q23):**
-   - Standard Node-style error-first callback convention `(err, data)`
-   - Buffer binary streams in `fs.readFile()`
-   - Asynchronous file deletion using `fs.unlink()`
-   - Production pitfalls of synchronous operations (`fs.readFileSync()`)
-   - Non-destructive file writes using `fs.appendFile()`
-   - Promise-based asynchronous file I/O (`fs/promises`)
-   - Event loop microtask execution order (`process.nextTick()`) and Check phase (`setImmediate()`)
+3. **MongoDB Schema Design (Q13–Q18):**
+   - `_id` primary identifier and BSON binary document representation
+   - Embedding vs. referencing decisions (bounded data vs. continuously growing comment histories)
+   - Modeling many-to-many relationships with a `Membership` collection
 
-4. **npm and Environment Configuration (Q24–Q30):**
-   - Non-interactive project initialization (`npm init -y`)
-   - `dependencies` vs. `devDependencies` lifecycle roles
-   - Semantic versioning caret (`^`) and tilde (`~`) update ranges
-   - Deterministic dependency trees with `package-lock.json`
-   - Secure environment variable ingestion with `dotenv` and `process.env`
-   - Production security hygiene with `.gitignore`
+4. **Normalization (Q19–Q23):**
+   - Reducing redundancy and improving data integrity
+   - 1NF (atomic values), 2NF (no partial dependencies), 3NF (no transitive dependencies)
+   - Preventing update anomalies
 
-5. **HTTP and Node.js HTTP Server (Q31–Q40):**
-   - Native HTTP server instantiation (`http.createServer()`)
-   - Stream abstractions of `req` (Readable) and `res` (Writable)
-   - Route and query parsing via `req.url` and request methods
-   - Finalizing HTTP streams with `res.end()`
-   - Atomic header and status dispatch with `res.writeHead()`
-   - HTTP status code conventions (200, 201, 404, 500)
-   - Handling chunked POST request streams (`data` and `end` events)
-   - Server network binding with `server.listen(port, callback)`
-   - MIME type configuration (`Content-Type: application/json`)
+5. **MongoDB CRUD Operations (Q24–Q29):**
+   - `find()`, `insertMany()`, `updateOne()`, `deleteMany()`
+   - Field projections (`_id: 0`) and descending sorting (`sort({ createdAt: -1 })`)
+
+6. **MongoDB Operators (Q30–Q34):**
+   - Query operators (`$in`, `$or`)
+   - Update operators (`$set`, `$push`, `$pull`)
+
+7. **Aggregation Pipelines (Q35–Q40):**
+   - Pipeline stages: `$match`, `$group`, `$project`, `$lookup`, `$facet`
+   - Grouping and counting tasks by status with `$sum`
 
 ---
 
@@ -76,7 +66,7 @@ This project integrates the official **EmailJS Browser SDK** to automatically di
 
 ### Payload Parameters Dispatched:
 - `student_name`: Candidate's legal name
-- `exam_name`: "Node.js — Week 1 Technical Assessment"
+- `exam_name`: "Database & MongoDB — Week 1 (Assessment 1)"
 - `total_marks`: "100"
 - `score`: Total marks obtained (e.g., `85.0`)
 - `percentage`: Percentage score (e.g., `85.0%`)
@@ -85,7 +75,7 @@ This project integrates the official **EmailJS Browser SDK** to automatically di
 - `incorrect_answers`: Incorrect response count
 - `unanswered_questions`: Skipped question count
 - `submission_time`: Formatted timestamp
-- `topic_breakdown`: Module-by-module performance breakdown
+- `topic_breakdown`: Section-by-section performance breakdown
 - `message`: Complete plaintext summary for standard email templates
 
 ---
@@ -109,22 +99,7 @@ Because this application is a lightweight, zero-dependency static site consistin
    - **Build Command:** Leave blank (no build step required).
    - **Output Directory:** Leave blank (or `./`).
 6. Click **"Deploy"**.
-7. Vercel will instantly generate a live production URL (e.g., `https://nodejs-test.vercel.app`).
-
-### Option B: Deploy via Vercel CLI
-1. Install the Vercel CLI globally (if not already installed):
-   ```bash
-   npm install -g vercel
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd C:\Users\krkts\.gemini\antigravity\scratch\nodejs-exam
-   ```
-3. Run the deploy command:
-   ```bash
-   vercel --prod
-   ```
-4. Follow the interactive CLI prompts to link and deploy your site.
+7. Vercel will instantly generate a live production URL.
 
 ---
 
