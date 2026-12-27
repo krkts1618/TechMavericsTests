@@ -610,7 +610,27 @@
       color: var(--text-navy-800);
       line-height: 1.48;
       flex: 1;
+      min-width: 0;
       padding-top: 2px;
+    }
+
+    .option-code {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 0.65rem 0.85rem;
+      color: var(--text-navy-900);
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .option-card.selected .option-code {
+      background-color: #ffffff;
+      border-color: #a7f3d0;
     }
 
     .option-card.selected .option-text {
@@ -681,10 +701,10 @@
 
     .palette-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.5rem;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.45rem;
       margin-bottom: 1.5rem;
-      max-height: 380px;
+      max-height: 440px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -1331,20 +1351,20 @@
             Official Assessment Portal
           </div>
           <h1>Database &amp; MongoDB — Week 1 (Assessment 1)</h1>
-          <p>Comprehensive technical evaluation covering Database Fundamentals, Database Design, MongoDB Schema Design, Normalization, MongoDB CRUD Operations, MongoDB Operators, and Aggregation Pipelines.</p>
+          <p>Comprehensive technical evaluation covering database fundamentals, design &amp; normalization, MongoDB CRUD, operators, aggregation pipelines, indexing performance, and query debugging.</p>
         </div>
 
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="val">40</div>
+            <div class="val">60</div>
             <div class="lbl">Total Questions</div>
           </div>
           <div class="stat-box">
-            <div class="val">90m</div>
+            <div class="val">45m</div>
             <div class="lbl">Duration</div>
           </div>
           <div class="stat-box">
-            <div class="val">100</div>
+            <div class="val">60</div>
             <div class="lbl">Total Marks</div>
           </div>
           <div class="stat-box">
@@ -1359,10 +1379,10 @@
             Examination Rules & Instructions
           </h3>
           <ul class="instructions-list">
-            <li>The assessment contains <strong>40 multiple-choice questions</strong> categorized into 7 syllabus sections.</li>
-            <li>Each correct answer is awarded <strong>2.5 marks</strong>. There is <strong>no negative marking</strong> for wrong or skipped answers.</li>
-            <li>A countdown timer of <strong>90:00</strong> starts as soon as you begin. The exam submits automatically at timeout.</li>
-            <li>You can jump directly to any question using the 40-question navigation palette or the Previous/Next buttons.</li>
+            <li>The assessment contains <strong>60 multiple-choice questions</strong> organized into 3 sections (Conceptual, Application-oriented, and Debugging).</li>
+            <li>Each correct answer is awarded <strong>1 mark</strong>. There is <strong>no negative marking</strong> for wrong or skipped answers.</li>
+            <li>A countdown timer of <strong>45:00</strong> starts as soon as you begin. The exam submits automatically at timeout.</li>
+            <li>You can jump directly to any question using the 60-question navigation palette or the Previous/Next buttons.</li>
             <li>All questions are compulsory in concept, but submission with unanswered questions is permitted.</li>
             <li>Upon final submission, your score is calculated immediately and transmitted to the examiner's configured inbox.</li>
           </ul>
@@ -1403,7 +1423,7 @@
             <div class="header-right">
               <div id="timerCard" class="timer-card" title="Time Remaining">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span id="timerText">90:00</span>
+                <span id="timerText">45:00</span>
               </div>
               <button id="btnHeaderSubmit" class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.88rem;">
                 Submit Exam
@@ -1424,11 +1444,11 @@
               <div class="question-card">
                 <div class="question-meta">
                   <div>
-                    <span id="qSectionBadge" class="section-badge">Section 1: Database Fundamentals</span>
+                    <span id="qSectionBadge" class="section-badge">Section 1 — Conceptual questions</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <span id="qNumberBadge" class="question-number-badge">Question 1 of 40</span>
-                    <span class="marks-badge">+2.5 Marks</span>
+                    <span id="qNumberBadge" class="question-number-badge">Question 1 of 60</span>
+                    <span class="marks-badge">+1 Mark</span>
                   </div>
                 </div>
 
@@ -1483,7 +1503,7 @@
                 </div>
 
                 <div id="paletteGrid" class="palette-grid">
-                  <!-- 40 grid buttons generated dynamically -->
+                  <!-- 60 grid buttons generated dynamically -->
                 </div>
 
                 <div class="palette-stats">
@@ -1493,7 +1513,7 @@
                   </div>
                   <div style="height: 24px; width: 1px; background: var(--border-color);"></div>
                   <div class="count-box">
-                    <div id="statUnansweredCount" class="num" style="color: var(--text-muted);">40</div>
+                    <div id="statUnansweredCount" class="num" style="color: var(--text-muted);">60</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted);">Unanswered</div>
                   </div>
                 </div>
@@ -1526,7 +1546,7 @@
           <div class="lbl">Questions Answered</div>
         </div>
         <div class="modal-stat-box unanswered">
-          <div id="modalUnansweredCount" class="val">40</div>
+          <div id="modalUnansweredCount" class="val">60</div>
           <div class="lbl">Unanswered Questions</div>
         </div>
       </div>
@@ -1584,8 +1604,8 @@
 
         <div class="score-hero-body">
           <div class="score-circle-wrapper">
-            <div id="resTotalScore" class="score-big-display">0.0</div>
-            <div class="score-total-label">out of 100 Marks</div>
+            <div id="resTotalScore" class="score-big-display">0</div>
+            <div class="score-total-label">out of 60 Marks</div>
             <div id="resStatusBadge" class="status-pill-big passed">PASSED</div>
           </div>
 
@@ -1596,7 +1616,7 @@
             </div>
             <div class="metric-card">
               <div id="resCorrectCount" class="val" style="color: var(--green-600);">0</div>
-              <div class="lbl">Correct Answers (×2.5)</div>
+              <div class="lbl">Correct Answers (×1 Mark)</div>
             </div>
             <div class="metric-card">
               <div id="resIncorrectCount" class="val" style="color: var(--red-600);">0</div>
@@ -1612,9 +1632,9 @@
 
       <!-- Topic-wise Breakdown Card -->
       <div class="topics-card">
-        <h3 class="section-title">Topic-wise Performance Analysis</h3>
+        <h3 class="section-title">Section-wise Performance Analysis</h3>
         <div id="topicsBreakdownContainer">
-          <!-- Populated dynamically with 7 sections -->
+          <!-- Populated dynamically with exam sections -->
         </div>
       </div>
 
@@ -1623,7 +1643,7 @@
         <div class="review-controls">
           <h3 class="section-title" style="margin-bottom: 0;">Detailed Question Review</h3>
           <div class="review-filters">
-            <button class="filter-btn active" data-filter="all">All (40)</button>
+            <button class="filter-btn active" data-filter="all">All (60)</button>
             <button class="filter-btn" data-filter="correct">Correct (<span id="filterCorrectCount">0</span>)</button>
             <button class="filter-btn" data-filter="incorrect">Incorrect (<span id="filterIncorrectCount">0</span>)</button>
             <button class="filter-btn" data-filter="unanswered">Unanswered (<span id="filterUnansweredCount">0</span>)</button>
@@ -1631,7 +1651,7 @@
         </div>
 
         <div id="reviewList" class="review-list">
-          <!-- Populated dynamically with 40 questions -->
+          <!-- Populated dynamically with 60 questions -->
         </div>
       </div>
 
@@ -1689,93 +1709,79 @@
 
     /**
      * ================================================================
-     * 40 TECHNICAL ASSESSMENT QUESTIONS BANK
+     * 60 TECHNICAL ASSESSMENT QUESTIONS BANK
      * Database & MongoDB — Week 1 (Assessment 1)
-     * 7 Curriculum Sections:
-     * 1. Database Fundamentals (Q1–Q6)
-     * 2. Database Design (Q7–Q12)
-     * 3. MongoDB Schema Design (Q13–Q18)
-     * 4. Normalization (Q19–Q23)
-     * 5. MongoDB CRUD Operations (Q24–Q29)
-     * 6. MongoDB Operators (Q30–Q34)
-     * 7. Aggregation Pipelines (Q35–Q40)
+     * 3 Curriculum Sections:
+     * 1. Section 1 — Conceptual questions (Q1–Q30)
+     * 2. Section 2 — Application-oriented questions (Q31–Q50)
+     * 3. Section 3 — Debugging questions (Q51–Q60)
      * ================================================================
      */
+    const MARKS_PER_QUESTION = 1;
+    const EXAM_DURATION_MINUTES = 45;
+
     const SECTIONS = [
-      { id: 1, name: "Database Fundamentals", questionRange: [1, 6], count: 6 },
-      { id: 2, name: "Database Design", questionRange: [7, 12], count: 6 },
-      { id: 3, name: "MongoDB Schema Design", questionRange: [13, 18], count: 6 },
-      { id: 4, name: "Normalization", questionRange: [19, 23], count: 5 },
-      { id: 5, name: "MongoDB CRUD Operations", questionRange: [24, 29], count: 6 },
-      { id: 6, name: "MongoDB Operators", questionRange: [30, 34], count: 5 },
-      { id: 7, name: "Aggregation Pipelines", questionRange: [35, 40], count: 6 }
+      { id: 1, name: "Section 1 — Conceptual questions", questionRange: [1, 30], count: 30 },
+      { id: 2, name: "Section 2 — Application-oriented questions", questionRange: [31, 50], count: 20 },
+      { id: 3, name: "Section 3 — Debugging questions", questionRange: [51, 60], count: 10 }
     ];
 
     const QUESTIONS = [
       // ---------------------------------------------------------------
-      // Section 1 – Database Fundamentals (Q1–Q6)
+      // Section 1 — Conceptual questions (Q1–Q30)
+      // Topic 1: Database fundamentals (Q1–Q4)
       // ---------------------------------------------------------------
       {
         id: 1,
         sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "Which of the following best describes an RDBMS?",
+        sectionName: "Conceptual questions",
+        topicName: "Topic 1: Database fundamentals",
+        question: "A task management application stores users, projects, tasks, and comments. Which statement best describes the difference between an RDBMS and a document database?",
         options: [
-          "Stores data only in JSON format",
-          "Stores data in tables with relationships",
-          "Stores data only in files",
-          "Stores data without any structure"
+          "RDBMS stores only unstructured data, whereas document databases store tables.",
+          "RDBMS organizes data into related tables, whereas document databases store data as flexible documents.",
+          "Both databases require exactly the same schema structure.",
+          "Document databases cannot establish relationships between entities."
         ],
         correctAnswer: 1,
-        explanation: "A Relational Database Management System (RDBMS) organizes data into structured tables (relations) consisting of rows and columns, connected through primary and foreign key relationships."
+        explanation: "RDBMS uses related tables; document databases use flexible documents."
       },
       {
         id: 2,
         sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "Which database is primarily classified as a document-oriented NoSQL database?",
+        sectionName: "Conceptual questions",
+        topicName: "Topic 1: Database fundamentals",
+        question: "Your application needs to generate monthly reports showing the number of completed tasks, average completion time, and team productivity. Which workload best describes this operation?",
         options: [
-          "MySQL",
-          "PostgreSQL",
-          "MongoDB",
-          "Oracle"
+          "OLTP",
+          "CRUD",
+          "OLAP",
+          "Authentication"
         ],
         correctAnswer: 2,
-        explanation: "MongoDB is a document-oriented NoSQL database that stores records as flexible JSON-like (BSON) documents, whereas MySQL, PostgreSQL, and Oracle are relational database systems."
+        explanation: "OLAP supports analytical queries and reporting."
       },
       {
         id: 3,
         sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "What is the primary difference between SQL and NoSQL databases?",
+        sectionName: "Conceptual questions",
+        topicName: "Topic 1: Database fundamentals",
+        question: "Which situation is the strongest reason to choose PostgreSQL over MongoDB?",
         options: [
-          "SQL databases cannot store large amounts of data",
-          "NoSQL databases do not support queries",
-          "SQL typically uses relational tables, while NoSQL supports different data models",
-          "NoSQL databases cannot scale"
+          "Storing frequently changing JSON configuration documents.",
+          "Managing highly interconnected financial records requiring relational constraints and transactions.",
+          "Storing application logs with different document structures.",
+          "Storing flexible user preferences."
         ],
-        correctAnswer: 2,
-        explanation: "SQL databases store data in structured relational tables with fixed schemas, while NoSQL databases support diverse data models including document, key-value, wide-column, and graph models."
+        correctAnswer: 1,
+        explanation: "PostgreSQL supports relational constraints and robust transactions."
       },
       {
         id: 4,
         sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "Which type of database workload is commonly associated with OLTP?",
-        options: [
-          "Generating yearly business reports",
-          "Processing frequent transactions such as task creation and updates",
-          "Analyzing historical sales trends",
-          "Running large-scale business intelligence reports"
-        ],
-        correctAnswer: 1,
-        explanation: "Online Transaction Processing (OLTP) workloads handle high volumes of real-time, short transactions such as inserts, updates, and deletes in day-to-day applications."
-      },
-      {
-        id: 5,
-        sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "Which ACID property ensures that a transaction is completed entirely or not at all?",
+        sectionName: "Conceptual questions",
+        topicName: "Topic 1: Database fundamentals",
+        question: "A banking application transfers money between two accounts. The debit succeeds, but the credit operation fails. Which ACID property ensures that the entire transaction is rolled back?",
         options: [
           "Consistency",
           "Isolation",
@@ -1783,221 +1789,146 @@
           "Atomicity"
         ],
         correctAnswer: 3,
-        explanation: "Atomicity guarantees an 'all-or-nothing' transaction: either every operation inside the transaction succeeds and commits, or all changes are rolled back on failure."
+        explanation: "Atomicity ensures all-or-nothing transaction execution."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 2: Database design (Q5–Q8)
+      // ---------------------------------------------------------------
+      {
+        id: 5,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 2: Database design",
+        question: "In a task management application, one workspace can contain multiple boards, but each board belongs to one workspace. What is the relationship?",
+        options: [
+          "One-to-one",
+          "One-to-many",
+          "Many-to-many",
+          "Many-to-one from workspace to board"
+        ],
+        correctAnswer: 1,
+        explanation: "One workspace can have multiple boards."
       },
       {
         id: 6,
         sectionId: 1,
-        sectionName: "Database Fundamentals",
-        question: "For a task management application, which database choice is most suitable if the application requires flexible document structures and nested task metadata?",
+        sectionName: "Conceptual questions",
+        topicName: "Topic 2: Database design",
+        question: "A task can have multiple members, and a member can work on multiple tasks. Which relationship represents this correctly?",
         options: [
-          "MongoDB",
-          "Redis only",
-          "CSV",
-          "Plain text files"
+          "One-to-one",
+          "One-to-many",
+          "Many-to-many",
+          "Self-referencing"
         ],
-        correctAnswer: 0,
-        explanation: "MongoDB naturally supports nested objects, arrays, and evolving schemas inside documents, making it ideal for tasks with dynamic metadata."
+        correctAnswer: 2,
+        explanation: "Both tasks and members can have multiple associations."
       },
-
-      // ---------------------------------------------------------------
-      // Section 2 – Database Design (Q7–Q12)
-      // ---------------------------------------------------------------
       {
         id: 7,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "In database design, what is an entity?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 2: Database design",
+        question: "Which database constraint ensures that every task belongs to an existing user in a relational database?",
         options: [
-          "A database password",
-          "A real-world object or concept about which data is stored",
-          "A SQL operator",
-          "A database index"
+          "Unique constraint",
+          "Foreign key",
+          "Default constraint",
+          "Check constraint"
         ],
         correctAnswer: 1,
-        explanation: "An entity represents a distinct real-world object, person, place, or concept (such as User, Workspace, or Task) about which attributes and relationships are recorded."
+        explanation: "Foreign keys maintain referential integrity."
       },
       {
         id: 8,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "In a task management system, which of the following is a suitable attribute of a Task entity?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 2: Database design",
+        question: "A user can create multiple workspaces. Which attribute is most appropriate as the primary key for the workspace entity?",
         options: [
-          "Database engine",
-          "Task title",
-          "Server IP",
-          "Collection name"
+          "Workspace name",
+          "User email",
+          "Workspace ID",
+          "Workspace description"
         ],
-        correctAnswer: 1,
-        explanation: "An attribute describes a property of an entity. 'Task title' directly describes a Task, whereas database engine, server IP, and collection name are infrastructure or storage details."
+        correctAnswer: 2,
+        explanation: "Workspace ID uniquely identifies each workspace."
       },
+
+      // ---------------------------------------------------------------
+      // Topic 3: MongoDB schema design (Q9–Q12)
+      // ---------------------------------------------------------------
       {
         id: 9,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "A user can create multiple workspaces, but each workspace has one owner. What is the relationship between User and Workspace based on ownership?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 3: MongoDB schema design",
+        question: "In MongoDB, which data structure represents a single record inside a collection?",
         options: [
-          "One-to-one",
-          "One-to-many",
-          "Many-to-many",
-          "No relationship"
+          "Table",
+          "Document",
+          "Row",
+          "Index"
         ],
         correctAnswer: 1,
-        explanation: "Since a single User (one) can own many Workspaces while each Workspace maps back to exactly one owner User, ownership forms a one-to-many (1:N) relationship."
+        explanation: "MongoDB stores records as BSON documents."
       },
       {
         id: 10,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "What does cardinality describe in an ER diagram?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 3: MongoDB schema design",
+        question: "A task contains a small list of labels that are always retrieved together with the task. Which schema design is generally appropriate?",
         options: [
-          "Number of database servers",
-          "Number of attributes in a table",
-          "How many instances of one entity can relate to another",
-          "Size of a database"
+          "Store labels in a separate database.",
+          "Embed the labels inside the task document.",
+          "Create a separate collection for every label.",
+          "Store labels only in application memory."
         ],
-        correctAnswer: 2,
-        explanation: "Cardinality specifies the numerical relationship between entity instances (e.g., 1:1, 1:N, M:N) across an association in an Entity-Relationship diagram."
+        correctAnswer: 1,
+        explanation: "Small, frequently accessed related data is suitable for embedding."
       },
       {
         id: 11,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "Which key uniquely identifies each record in a relational table?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 3: MongoDB schema design",
+        question: "A task has thousands of comments, and comments are frequently queried independently. Which approach is generally more suitable?",
         options: [
-          "Foreign key",
-          "Primary key",
-          "Composite attribute",
-          "Secondary attribute"
+          "Embed every comment inside the task document without limit.",
+          "Reference the task from separate comment documents.",
+          "Store comments inside the user document.",
+          "Store all comments in one string field."
         ],
         correctAnswer: 1,
-        explanation: "A Primary Key uniquely identifies every row in a relational table and cannot contain NULL or duplicate values."
+        explanation: "Independent, potentially large comments are better referenced."
       },
       {
         id: 12,
-        sectionId: 2,
-        sectionName: "Database Design",
-        question: "In a task management database, the Membership table connects Users and Workspaces. What type of relationship does it represent?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 3: MongoDB schema design",
+        question: "What is BSON in MongoDB?",
         options: [
-          "One-to-one",
-          "One-to-many",
-          "Many-to-many",
-          "No relationship"
+          "A relational database query language.",
+          "A binary-encoded serialization format used for MongoDB documents.",
+          "A database indexing algorithm.",
+          "A frontend data format."
         ],
-        correctAnswer: 2,
-        explanation: "A User can join many Workspaces and a Workspace can include many Users. A junction/join table such as Membership resolves this many-to-many (M:N) relationship."
+        correctAnswer: 1,
+        explanation: "BSON is MongoDB's binary-encoded document representation."
       },
 
       // ---------------------------------------------------------------
-      // Section 3 – MongoDB Schema Design (Q13–Q18)
+      // Topic 4: Normalization (Q13–Q15)
       // ---------------------------------------------------------------
       {
         id: 13,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "What is the default primary identifier field in a MongoDB document?",
-        options: [
-          "id",
-          "_id",
-          "primaryKey",
-          "objectId"
-        ],
-        correctAnswer: 1,
-        explanation: "Every document stored in a MongoDB collection automatically requires a unique '_id' field that acts as its primary key (defaulting to an ObjectId if omitted)."
-      },
-      {
-        id: 14,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "What is BSON in MongoDB?",
-        options: [
-          "A relational database language",
-          "A binary representation of JSON-like documents",
-          "A database indexing algorithm",
-          "A server-side programming language"
-        ],
-        correctAnswer: 1,
-        explanation: "BSON (Binary JSON) is a binary-encoded serialization format used by MongoDB to store documents efficiently while supporting additional data types such as Date and ObjectId."
-      },
-      {
-        id: 15,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "When is embedding generally a good choice in MongoDB?",
-        options: [
-          "When related data is frequently accessed together and has bounded growth",
-          "When data grows infinitely",
-          "When data must always be shared independently",
-          "When every document must have a separate collection"
-        ],
-        correctAnswer: 0,
-        explanation: "Embedding works best when child data belongs strictly to a parent, is read together in a single query, and stays small and bounded within the 16 MB document limit."
-      },
-      {
-        id: 16,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "A task has thousands of comments that grow continuously. Which schema design is generally more suitable?",
-        options: [
-          "Embed all comments inside the task document",
-          "Store comments in a separate collection and reference the task",
-          "Store comments as database indexes",
-          "Store all comments in one string"
-        ],
-        correctAnswer: 1,
-        explanation: "Unbounded arrays can bloat documents and hit MongoDB's 16 MB BSON document size limit. Storing comments in their own collection with a task reference scales cleanly."
-      },
-      {
-        id: 17,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "Which relationship is commonly represented using references in MongoDB?",
-        options: [
-          "A small fixed address object inside a user",
-          "A task containing a large, independently managed comment history",
-          "A task containing a fixed color configuration",
-          "A product containing a small fixed measurement object"
-        ],
-        correctAnswer: 1,
-        explanation: "Large, unbounded, or independently queried/managed datasets like a growing comment history should be separated into their own collection using references."
-      },
-      {
-        id: 18,
-        sectionId: 3,
-        sectionName: "MongoDB Schema Design",
-        question: "In a many-to-many relationship between Users and Workspaces, what is a common MongoDB modeling approach?",
-        options: [
-          "Create a Membership collection",
-          "Store all users in a single string",
-          "Delete the workspace after adding a user",
-          "Use only one document for the entire database"
-        ],
-        correctAnswer: 0,
-        explanation: "Creating a dedicated Membership collection (storing userId, workspaceId, role, and join metadata) avoids unbounded arrays and cleanly models many-to-many links."
-      },
-
-      // ---------------------------------------------------------------
-      // Section 4 – Normalization (Q19–Q23)
-      // ---------------------------------------------------------------
-      {
-        id: 19,
-        sectionId: 4,
-        sectionName: "Normalization",
-        question: "What is the primary purpose of database normalization?",
-        options: [
-          "Increase duplicate data",
-          "Reduce redundancy and improve data integrity",
-          "Eliminate primary keys",
-          "Increase database size"
-        ],
-        correctAnswer: 1,
-        explanation: "Normalization systematically structures relational tables to eliminate redundant data storage and prevent insertion, update, and deletion anomalies."
-      },
-      {
-        id: 20,
-        sectionId: 4,
-        sectionName: "Normalization",
-        question: "Which normal form requires each attribute to contain atomic values?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 4: Normalization",
+        question: "A table contains multiple phone numbers in a single column. Which normal form is violated?",
         options: [
           "1NF",
           "2NF",
@@ -2005,305 +1936,781 @@
           "BCNF only"
         ],
         correctAnswer: 0,
-        explanation: "First Normal Form (1NF) requires that every column hold atomic (indivisible) values with no repeating groups or multi-valued attributes in a single cell."
+        explanation: "1NF requires atomic column values."
       },
       {
-        id: 21,
-        sectionId: 4,
-        sectionName: "Normalization",
-        question: "A table is in 2NF when it is in 1NF and has no:",
-        options: [
-          "Primary key",
-          "Foreign key",
-          "Partial dependency on a candidate key",
-          "Attributes"
-        ],
-        correctAnswer: 2,
-        explanation: "Second Normal Form (2NF) builds on 1NF by ensuring every non-prime attribute is fully functionally dependent on the entire candidate key, removing partial dependencies."
-      },
-      {
-        id: 22,
-        sectionId: 4,
-        sectionName: "Normalization",
-        question: "Which normal form removes transitive dependencies of non-key attributes on candidate keys?",
+        id: 14,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 4: Normalization",
+        question: "A table has a composite primary key (student_id, course_id). An attribute student_name depends only on student_id. Which normal form is violated?",
         options: [
           "1NF",
           "2NF",
           "3NF",
-          "4NF"
+          "All normal forms"
+        ],
+        correctAnswer: 1,
+        explanation: "2NF eliminates partial dependencies on composite keys."
+      },
+      {
+        id: 15,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 4: Normalization",
+        question: "A table contains the following dependency:",
+        code: "employee_id → department_id → department_name",
+        questionSuffix: "Why might storing department_name in every employee row create a problem?",
+        options: [
+          "It creates a circular dependency.",
+          "It creates a transitive dependency.",
+          "It violates 1NF because the name is text.",
+          "It automatically creates a foreign key."
+        ],
+        correctAnswer: 1,
+        explanation: "Department name depends transitively on employee ID."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 5: MongoDB CRUD (Q16–Q18)
+      // ---------------------------------------------------------------
+      {
+        id: 16,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 5: MongoDB CRUD",
+        question: "Which MongoDB method retrieves only the first matching document?",
+        options: [
+          "find()",
+          "findOne()",
+          "findMany()",
+          "aggregateOne()"
+        ],
+        correctAnswer: 1,
+        explanation: "findOne() returns the first matching document."
+      },
+      {
+        id: 17,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 5: MongoDB CRUD",
+        question: "What does the following query return?",
+        code: "db.tasks.find(\n  { status: \"completed\" },\n  { title: 1, status: 1, _id: 0 }\n)",
+        options: [
+          "All fields except title.",
+          "Only title and status fields, excluding _id.",
+          "Only _id and title.",
+          "Deletes the status field."
+        ],
+        correctAnswer: 1,
+        explanation: "Projection includes title and status and excludes _id."
+      },
+      {
+        id: 18,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 5: MongoDB CRUD",
+        question: "Which operation updates multiple documents matching a condition?",
+        options: [
+          "updateOne()",
+          "replaceOne()",
+          "updateMany()",
+          "modifyOne()"
         ],
         correctAnswer: 2,
-        explanation: "Third Normal Form (3NF) eliminates transitive dependencies, ensuring non-key attributes depend only on candidate keys and not on other non-key attributes."
+        explanation: "updateMany() updates all matching documents."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 6: MongoDB operators (Q19–Q21)
+      // ---------------------------------------------------------------
+      {
+        id: 19,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 6: MongoDB operators",
+        question: "What does the $in operator do?",
+        options: [
+          "Checks whether a field exists.",
+          "Matches a field against any value in a specified array.",
+          "Removes elements from an array.",
+          "Adds a new field."
+        ],
+        correctAnswer: 1,
+        explanation: "$in checks whether a value matches any array element."
+      },
+      {
+        id: 20,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 6: MongoDB operators",
+        question: "Which operator is used to check whether at least one condition is true?",
+        options: [
+          "$and",
+          "$nor",
+          "$or",
+          "$not"
+        ],
+        correctAnswer: 2,
+        explanation: "$or requires at least one condition to match."
+      },
+      {
+        id: 21,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 6: MongoDB operators",
+        question: "What is the purpose of $pull?",
+        options: [
+          "Adds an element to an array.",
+          "Removes array elements matching a condition.",
+          "Replaces an entire document.",
+          "Increments a numeric field."
+        ],
+        correctAnswer: 1,
+        explanation: "$pull removes matching array elements."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 7: Aggregation pipelines (Q22–Q25)
+      // ---------------------------------------------------------------
+      {
+        id: 22,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 7: Aggregation pipelines",
+        question: "Which aggregation stage filters documents based on specified conditions?",
+        options: [
+          "$project",
+          "$group",
+          "$match",
+          "$sort"
+        ],
+        correctAnswer: 2,
+        explanation: "$match filters pipeline documents."
       },
       {
         id: 23,
-        sectionId: 4,
-        sectionName: "Normalization",
-        question: "What is an update anomaly?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 7: Aggregation pipelines",
+        question: "What is the main purpose of $lookup?",
         options: [
-          "A database backup failure",
-          "An inconsistency caused by updating duplicated data in multiple places",
-          "A query execution error",
-          "A missing database connection"
+          "Sort documents.",
+          "Perform a join-like operation between collections.",
+          "Delete duplicate documents.",
+          "Create an index."
         ],
         correctAnswer: 1,
-        explanation: "When data is duplicated across multiple rows, modifying only some copies while missing others leaves the database in an inconsistent state—known as an update anomaly."
+        explanation: "$lookup performs a left outer join-like operation."
       },
-
-      // ---------------------------------------------------------------
-      // Section 5 – MongoDB CRUD Operations (Q24–Q29)
-      // ---------------------------------------------------------------
       {
         id: 24,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Which MongoDB method retrieves all documents matching a condition?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 7: Aggregation pipelines",
+        question: "A dashboard needs separate statistics for completed, pending, and overdue tasks in a single aggregation operation. Which stage can execute multiple independent pipelines?",
         options: [
-          "insertMany()",
-          "find()",
-          "updateOne()",
-          "deleteOne()"
+          "$unwind",
+          "$facet",
+          "$limit",
+          "$project"
         ],
         correctAnswer: 1,
-        explanation: "db.collection.find(query, projection) returns a cursor to all documents matching the specified filter criteria."
+        explanation: "$facet runs multiple independent aggregation pipelines."
       },
       {
         id: 25,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Which method inserts multiple documents into a collection?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 7: Aggregation pipelines",
+        question: "What happens when $unwind is applied to an array field?",
         options: [
-          "insertOne()",
-          "insertMany()",
-          "findOne()",
-          "updateMany()"
+          "The array is deleted.",
+          "Each array element produces a separate output document.",
+          "All array elements are combined into a string.",
+          "The array becomes an index."
         ],
         correctAnswer: 1,
-        explanation: "db.collection.insertMany([...]) inserts an array of multiple documents into a collection in a single operation."
+        explanation: "$unwind produces one document per array element."
       },
+
+      // ---------------------------------------------------------------
+      // Topic 8: Indexing fundamentals (Q26–Q30)
+      // ---------------------------------------------------------------
       {
         id: 26,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Which method updates only the first document matching the filter?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 8: Indexing fundamentals",
+        question: "What is the primary purpose of an index in MongoDB?",
         options: [
-          "updateOne()",
-          "updateMany()",
-          "replaceMany()",
-          "modifyAll()"
+          "Reduce document size.",
+          "Improve query performance by reducing the need to scan documents.",
+          "Automatically normalize documents.",
+          "Prevent duplicate documents in every collection."
         ],
-        correctAnswer: 0,
-        explanation: "db.collection.updateOne(filter, update) modifies only the single first document that matches the filter criteria, even if multiple documents match."
+        correctAnswer: 1,
+        explanation: "Indexes help MongoDB locate documents efficiently."
       },
       {
         id: 27,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Consider the following query:",
-        code: "db.tasks.find({}, { title: 1, status: 1, _id: 0 })",
-        questionSuffix: "What does it do?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 8: Indexing fundamentals",
+        question: "A collection contains 1 million tasks. Most queries filter by status, which has only three possible values. What is an important consideration when creating an index on this field?",
         options: [
-          "Deletes title and status",
-          "Returns only title and status, excluding _id",
-          "Updates title and status",
-          "Sorts tasks by title"
+          "The index always guarantees the fastest query.",
+          "Low selectivity may reduce the index's effectiveness.",
+          "Indexes cannot be created on string fields.",
+          "Indexing removes the need for filtering."
         ],
         correctAnswer: 1,
-        explanation: "The second argument to find() is the projection document: setting title: 1 and status: 1 includes those fields, while _id: 0 explicitly suppresses the default _id field."
+        explanation: "Low selectivity can make an index less effective."
       },
       {
         id: 28,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Which MongoDB method deletes all documents matching a filter?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 8: Indexing fundamentals",
+        question: "What is a common disadvantage of creating too many indexes?",
         options: [
-          "deleteOne()",
-          "removeOne()",
-          "deleteMany()",
-          "dropDatabase()"
+          "Faster write operations.",
+          "Increased storage consumption and write overhead.",
+          "Automatic deletion of documents.",
+          "Reduced data consistency."
         ],
-        correctAnswer: 2,
-        explanation: "db.collection.deleteMany(filter) removes every document in the collection that matches the given filter criteria."
+        correctAnswer: 1,
+        explanation: "Indexes consume storage and increase write overhead."
       },
       {
         id: 29,
-        sectionId: 5,
-        sectionName: "MongoDB CRUD Operations",
-        question: "Which query sorts tasks by creation date in descending order?",
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 8: Indexing fundamentals",
+        question: "Which index structure is commonly associated with efficient ordered lookups and range queries?",
         options: [
-          "db.tasks.find().sort({ createdAt: 1 })",
-          "db.tasks.find().sort({ createdAt: -1 })",
-          "db.tasks.sort({ createdAt: 0 })",
-          "db.tasks.find().orderBy({ createdAt: -1 })"
+          "Stack",
+          "Queue",
+          "B-tree family",
+          "Linked list"
+        ],
+        correctAnswer: 2,
+        explanation: "B-tree-family structures support ordered and range operations."
+      },
+      {
+        id: 30,
+        sectionId: 1,
+        sectionName: "Conceptual questions",
+        topicName: "Topic 8: Indexing fundamentals",
+        question: "A query frequently filters by workspaceId and sorts by createdAt. Which index is a reasonable starting point to evaluate?",
+        options: [
+          "{ createdAt: 1 }",
+          "{ workspaceId: 1, createdAt: -1 }",
+          "{ description: 1 }",
+          "{ status: 1 }"
         ],
         correctAnswer: 1,
-        explanation: "In MongoDB, passing 1 to .sort() sorts in ascending order, while -1 sorts in descending order (newest first for timestamps)."
+        explanation: "A compound index is a reasonable candidate for the filter and sort pattern."
       },
 
       // ---------------------------------------------------------------
-      // Section 6 – MongoDB Operators (Q30–Q34)
+      // Section 2 — Application-oriented questions (Q31–Q50)
+      // Topic 1: Database fundamentals and design (Q31–Q34)
       // ---------------------------------------------------------------
       {
-        id: 30,
-        sectionId: 6,
-        sectionName: "MongoDB Operators",
-        question: "Which operator checks whether a field's value belongs to a specified array of values?",
-        options: [
-          "$set",
-          "$in",
-          "$push",
-          "$pull"
-        ],
-        correctAnswer: 1,
-        explanation: "The $in query operator selects documents where the value of a field equals any value in the provided array."
-      },
-      {
         id: 31,
-        sectionId: 6,
-        sectionName: "MongoDB Operators",
-        question: "Which operator is used to combine multiple conditions where at least one must be true?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 1: Database fundamentals and design",
+        question: "You are building a project management application. Users can create workspaces, and each workspace contains multiple boards. Which relational database structure is most appropriate?",
         options: [
-          "$and",
-          "$or",
-          "$not",
-          "$nor"
+          "Store all workspaces and boards in a single column.",
+          "Create Users, Workspaces, and Boards tables with appropriate primary and foreign keys.",
+          "Create a separate database for every user.",
+          "Store every board as an independent user."
         ],
         correctAnswer: 1,
-        explanation: "The $or logical operator performs a logical OR operation on an array of two or more expressions and matches documents satisfying at least one expression."
+        explanation: "Separate entities with primary and foreign keys provide a relational design."
       },
       {
         id: 32,
-        sectionId: 6,
-        sectionName: "MongoDB Operators",
-        question: "What does the $set operator do in an update operation?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 1: Database fundamentals and design",
+        question: "Your application needs to support user membership in multiple workspaces. Each workspace can also contain multiple users. How should this relationship be represented in a relational database?",
         options: [
-          "Deletes a field",
-          "Adds or updates a field's value",
-          "Sorts documents",
-          "Creates a collection"
+          "Add workspace_id directly to the user table and allow only one value.",
+          "Create a junction table named WorkspaceMembers.",
+          "Duplicate the entire user record for every workspace.",
+          "Store workspace names in the user's email field."
         ],
         correctAnswer: 1,
-        explanation: "The $set update operator replaces the value of a field with the specified value, or creates the field if it does not yet exist in the document."
+        explanation: "A junction table represents many-to-many relationships."
       },
       {
         id: 33,
-        sectionId: 6,
-        sectionName: "MongoDB Operators",
-        question: "Which operator adds an element to an existing array?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 1: Database fundamentals and design",
+        question: "You are designing a MongoDB task document. Every task has a title, description, status, priority, and a small array of tags. Which document structure is most appropriate?",
         options: [
-          "$pull",
-          "$unset",
-          "$push",
-          "$inc"
+          "{\n  title: \"API Development\",\n  description: \"Build REST APIs\",\n  status: \"pending\",\n  priority: \"high\",\n  tags: [\"backend\", \"nodejs\"]\n}",
+          "{\n  task: \"API Development, Build REST APIs, pending, high\"\n}",
+          "{\n  title: [\"API Development\", \"Build REST APIs\"]\n}",
+          "{\n  database: \"tasks\"\n}"
         ],
-        correctAnswer: 2,
-        explanation: "The $push array update operator appends a specified value to an array field (and creates the array if the field is absent)."
+        correctAnswer: 0,
+        explanation: "Structured fields and an embedded tags array form a suitable document."
       },
       {
         id: 34,
-        sectionId: 6,
-        sectionName: "MongoDB Operators",
-        question: "Consider the following query:",
-        code: "db.tasks.updateOne(\n  { _id: 101 },\n  { $pull: { tags: \"urgent\" } }\n)",
-        questionSuffix: "What does $pull do here?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 1: Database fundamentals and design",
+        question: "A task management application has separate collections for users, tasks, and comments. Each comment must identify the task it belongs to. Which design is most appropriate?",
         options: [
-          "Adds \"urgent\" to tags",
-          "Removes matching \"urgent\" elements from tags",
-          "Deletes the entire task",
-          "Creates a new tags array"
+          "Store the entire task document inside every comment.",
+          "Store a taskId reference in each comment document.",
+          "Store all comments in the user's password field.",
+          "Create one collection per comment."
         ],
         correctAnswer: 1,
-        explanation: "The $pull operator removes from an existing array all instances of a value or values matching the specified condition—in this case removing \"urgent\" from tags."
+        explanation: "A task reference avoids unnecessary duplication."
       },
 
       // ---------------------------------------------------------------
-      // Section 7 – Aggregation Pipelines (Q35–Q40)
+      // Topic 2: MongoDB CRUD and operators (Q35–Q40)
       // ---------------------------------------------------------------
       {
         id: 35,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "What is the primary purpose of the $match stage?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "Your application needs to retrieve all high-priority tasks that are currently pending. Which query is correct?",
         options: [
-          "Filter documents based on conditions",
-          "Insert new documents",
-          "Delete collections",
-          "Create indexes"
+          "db.tasks.find({\n  priority: \"high\",\n  status: \"pending\"\n});",
+          "db.tasks.find({\n  $or: [\n    { priority: \"high\" },\n    { status: \"pending\" }\n  ]\n});",
+          "db.tasks.updateMany({\n  priority: \"high\"\n});",
+          "db.tasks.deleteMany({\n  status: \"pending\"\n});"
         ],
         correctAnswer: 0,
-        explanation: "The $match stage filters the document stream so that only documents matching the specified query conditions pass to the next pipeline stage."
+        explanation: "Multiple filter fields in find() are combined using AND."
       },
       {
         id: 36,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "Which aggregation stage is used to group documents based on a specified field?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "You need to retrieve tasks whose priority is either high or medium. Which query is correct?",
         options: [
-          "$sort",
-          "$group",
-          "$project",
-          "$limit"
+          "db.tasks.find({\n  priority: { $in: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: { $push: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: { $pull: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: \"high\" && \"medium\"\n});"
         ],
-        correctAnswer: 1,
-        explanation: "The $group stage groups input documents by a specified _id expression and applies accumulator expressions (like $sum, $avg, $count) to each group."
+        correctAnswer: 0,
+        explanation: "$in matches either priority value."
       },
       {
         id: 37,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "What does the $project stage do?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "A user completes a task. You need to update its status and record the completion date without modifying other fields. Which query is appropriate?",
         options: [
-          "Defines which fields to include, exclude or calculate",
-          "Deletes all documents",
-          "Joins two collections",
-          "Groups documents automatically"
+          "db.tasks.replaceOne(\n  { _id: taskId },\n  { status: \"completed\" }\n);",
+          "db.tasks.updateOne(\n  { _id: taskId },\n  {\n    $set: {\n      status: \"completed\",\n      completedAt: new Date()\n    }\n  }\n);",
+          "db.tasks.deleteOne({\n  _id: taskId\n});",
+          "db.tasks.insertOne({\n  status: \"completed\"\n});"
         ],
-        correctAnswer: 0,
-        explanation: "The $project stage reshapes each document in the pipeline by specifying which existing fields to keep or suppress and defining new computed fields."
+        correctAnswer: 1,
+        explanation: "$set updates specified fields without replacing the document."
       },
       {
         id: 38,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "Which aggregation stage is commonly used to join documents from another collection?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "A task has the following document:",
+        code: "{\n  title: \"Build API\",\n  tags: [\"nodejs\", \"mongodb\"]\n}",
+        questionSuffix: "You want to add \"express\" to the existing tags array without replacing the previous values. Which operator should you use?",
         options: [
-          "$unwind",
-          "$bucket",
-          "$lookup",
-          "$limit"
+          "$set",
+          "$pull",
+          "$push",
+          "$unset"
         ],
         correctAnswer: 2,
-        explanation: "The $lookup stage performs a left outer join with another collection in the same database to filter in matching documents."
+        explanation: "$push appends an element to an array."
       },
       {
         id: 39,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "Consider this aggregation pipeline:",
-        code: "db.tasks.aggregate([\n  { $group: {\n      _id: \"$status\",\n      totalTasks: { $sum: 1 }\n  }}\n])",
-        questionSuffix: "What is the output?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "A workspace administrator removes a member from a task's assigned members array. Which update operation is suitable?",
         options: [
-          "Total number of users",
-          "Number of tasks grouped by status",
-          "Tasks sorted by status",
-          "All tasks deleted by status"
+          "db.tasks.updateOne(\n  { _id: taskId },\n  { $pull: { assignedMembers: userId } }\n);",
+          "db.tasks.updateOne(\n  { _id: taskId },\n  { $push: { assignedMembers: userId } }\n);",
+          "db.tasks.deleteMany({\n  assignedMembers: userId\n});",
+          "db.tasks.insertOne({\n  assignedMembers: userId\n});"
         ],
-        correctAnswer: 1,
-        explanation: "$group groups tasks by each distinct \"$status\" value and uses { $sum: 1 } to count how many task documents belong to each status."
+        correctAnswer: 0,
+        explanation: "$pull removes the selected member."
       },
       {
         id: 40,
-        sectionId: 7,
-        sectionName: "Aggregation Pipelines",
-        question: "What is the purpose of $facet in MongoDB aggregation?",
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 2: MongoDB CRUD and operators",
+        question: "Your application needs to display only the title and priority of tasks, sorted by priority and limited to 10 records. Which query is correct?",
         options: [
-          "Execute multiple independent aggregation pipelines on the same input documents",
-          "Delete multiple collections",
-          "Create a compound index",
-          "Convert BSON into SQL"
+          "db.tasks.find()\n  .sort({ priority: 1 })\n  .limit(10)\n  .project({ title: 1, priority: 1, _id: 0 });",
+          "db.tasks.find(\n  { title: 1, priority: 1 }\n).deleteMany();",
+          "db.tasks.find()\n  .limit(10)\n  .sort({ priority: -1 });",
+          "db.tasks.updateMany(\n  {},\n  { $set: { limit: 10 } }\n);"
         ],
         correctAnswer: 0,
-        explanation: "The $facet stage processes multiple sub-pipelines concurrently within a single stage on the same set of input documents—useful for faceted search and multi-metric dashboards."
+        explanation: "Projection, sorting and limiting retrieve the required results."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 3: Aggregation pipelines (Q41–Q45)
+      // ---------------------------------------------------------------
+      {
+        id: 41,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 3: Aggregation pipelines",
+        question: "Your dashboard needs to display the total number of tasks for each status. Which aggregation pipeline is appropriate?",
+        options: [
+          "db.tasks.aggregate([\n  {\n    $group: {\n      _id: \"$status\",\n      total: { $sum: 1 }\n    }\n  }\n]);",
+          "db.tasks.aggregate([\n  { $sort: { status: 1 } }\n]);",
+          "db.tasks.aggregate([\n  { $limit: 1 }\n]);",
+          "db.tasks.aggregate([\n  { $delete: { status: 1 } }\n]);"
+        ],
+        correctAnswer: 0,
+        explanation: "$group and $sum: 1 count documents per status."
+      },
+      {
+        id: 42,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 3: Aggregation pipelines",
+        question: "You want to display task titles along with the names of their assigned users. Tasks and users are stored in separate collections. Which aggregation stage should you use?",
+        options: [
+          "$bucket",
+          "$lookup",
+          "$limit",
+          "$unwind"
+        ],
+        correctAnswer: 1,
+        explanation: "$lookup combines related collection data."
+      },
+      {
+        id: 43,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 3: Aggregation pipelines",
+        question: "A task document contains:",
+        code: "{\n  title: \"Develop Authentication\",\n  assignedMembers: [\"user1\", \"user2\", \"user3\"]\n}",
+        questionSuffix: "You want to calculate the total number of task assignments across all tasks. Which stage helps convert each array element into an individual pipeline document?",
+        options: [
+          "$project",
+          "$unwind",
+          "$sort",
+          "$limit"
+        ],
+        correctAnswer: 1,
+        explanation: "$unwind expands array elements."
+      },
+      {
+        id: 44,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 3: Aggregation pipelines",
+        question: "You need to generate a report showing the five members who completed the most tasks. Which combination of aggregation stages is most suitable?",
+        options: [
+          "$group → $sort → $limit",
+          "$unwind → $delete → $match",
+          "$project → $drop → $insert",
+          "$limit → $match → $delete"
+        ],
+        correctAnswer: 0,
+        explanation: "Group, sort descending and limit to five."
+      },
+      {
+        id: 45,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 3: Aggregation pipelines",
+        question: "Your application needs a dashboard with three independent statistics: total tasks, completed tasks, and overdue tasks. You want to calculate them in a single aggregation pipeline. Which approach is appropriate?",
+        options: [
+          "Three separate $deleteMany operations.",
+          "$facet with three separate sub-pipelines.",
+          "$push with three fields.",
+          "$unwind without a condition."
+        ],
+        correctAnswer: 1,
+        explanation: "$facet produces multiple dashboard statistics."
+      },
+
+      // ---------------------------------------------------------------
+      // Topic 4: Indexing and query performance (Q46–Q50)
+      // ---------------------------------------------------------------
+      {
+        id: 46,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 4: Indexing and query performance",
+        question: "A task collection has 500,000 documents. The application frequently searches tasks using workspaceId. Which index should you consider creating first?",
+        options: [
+          "db.tasks.createIndex({ workspaceId: 1 });",
+          "db.tasks.deleteIndex({ workspaceId: 1 });",
+          "db.tasks.createCollection({ workspaceId: 1 });",
+          "db.tasks.insertOne({ workspaceId: 1 });"
+        ],
+        correctAnswer: 0,
+        explanation: "Creates a single-field ascending index."
+      },
+      {
+        id: 47,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 4: Indexing and query performance",
+        question: "A query frequently filters tasks using workspaceId and status, and then sorts by createdAt. Which compound index would be a reasonable candidate to test?",
+        options: [
+          "db.tasks.createIndex({\n  workspaceId: 1,\n  status: 1,\n  createdAt: -1\n});",
+          "db.tasks.createIndex({\n  description: 1\n});",
+          "db.tasks.createIndex({\n  createdAt: 1\n});",
+          "db.tasks.dropIndex({\n  workspaceId: 1\n});"
+        ],
+        correctAnswer: 0,
+        explanation: "Tests a compound index matching the query pattern."
+      },
+      {
+        id: 48,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 4: Indexing and query performance",
+        question: "After creating an index, you want to investigate whether MongoDB is using it for a query. Which method should you use?",
+        options: [
+          "deleteMany()",
+          "explain()",
+          "insertMany()",
+          "replaceOne()"
+        ],
+        correctAnswer: 1,
+        explanation: "explain() helps inspect query execution plans."
+      },
+      {
+        id: 49,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 4: Indexing and query performance",
+        question: "A collection contains a field named status, with only two possible values: active and inactive. Almost every document has one of these values. Why might an index on this field provide limited performance improvement for some queries?",
+        options: [
+          "The field has low selectivity.",
+          "The field contains strings.",
+          "MongoDB does not support indexing status fields.",
+          "The collection has too many documents to index."
+        ],
+        correctAnswer: 0,
+        explanation: "Two common values generally mean low selectivity."
+      },
+      {
+        id: 50,
+        sectionId: 2,
+        sectionName: "Application-oriented questions",
+        topicName: "Topic 4: Indexing and query performance",
+        question: "Your application has 15 indexes on a frequently updated task collection. Write operations are becoming slower. What is the most appropriate next step?",
+        options: [
+          "Create another 10 indexes.",
+          "Remove all indexes immediately.",
+          "Review query patterns and remove unnecessary indexes after evaluating their usage.",
+          "Convert every document into a string."
+        ],
+        correctAnswer: 2,
+        explanation: "Index usage should be evaluated before removing unnecessary indexes."
+      },
+
+      // ---------------------------------------------------------------
+      // Section 3 — Debugging questions (Q51–Q60)
+      // Easy debugging (Q51–Q55)
+      // ---------------------------------------------------------------
+      {
+        id: 51,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Easy debugging",
+        question: "A developer wants to retrieve all pending tasks, but the query returns an error.",
+        code: "db.tasks.find({\n  status: \"pending\",\n  priority: \"high\"",
+        questionSuffix: "What is the problem?",
+        options: [
+          "find() cannot accept multiple conditions.",
+          "The closing braces and parenthesis are missing.",
+          "The status field cannot contain strings.",
+          "MongoDB does not support multiple filters."
+        ],
+        correctAnswer: 1,
+        explanation: "Missing closing } and )."
+      },
+      {
+        id: 52,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Easy debugging",
+        question: "A developer wants to update a task's status, but the existing task document loses its other fields.",
+        code: "db.tasks.replaceOne(\n  { _id: taskId },\n  { status: \"completed\" }\n);",
+        questionSuffix: "What is the most appropriate fix if the intention is to update only the status?",
+        options: [
+          "Use $set with updateOne().",
+          "Use deleteMany().",
+          "Use $push with insertOne().",
+          "Use findOne()."
+        ],
+        correctAnswer: 0,
+        explanation: "Use updateOne() with $set to preserve other fields."
+      },
+      {
+        id: 53,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Easy debugging",
+        question: "A developer wants to add a new tag to an existing task. However, the previous tags are being replaced.",
+        code: "db.tasks.updateOne(\n  { _id: taskId },\n  {\n    $set: {\n      tags: [\"backend\"]\n    }\n  }\n);",
+        questionSuffix: "Which change solves the issue?",
+        options: [
+          "Replace $set with $push.",
+          "Replace $set with $pull.",
+          "Replace $set with $unset.",
+          "Replace $set with $inc."
+        ],
+        correctAnswer: 0,
+        explanation: "$push appends instead of replacing the array."
+      },
+      {
+        id: 54,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Easy debugging",
+        question: "A developer wants to retrieve tasks with either high or medium priority.",
+        code: "db.tasks.find({\n  priority: {\n    $in: \"high\",\n    \"medium\"\n  }\n});",
+        questionSuffix: "What is the correct fix?",
+        options: [
+          "db.tasks.find({\n  priority: { $in: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: { $or: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: { $set: [\"high\", \"medium\"] }\n});",
+          "db.tasks.find({\n  priority: [\"high\", \"medium\"]\n});"
+        ],
+        correctAnswer: 0,
+        explanation: "$in requires an array of values."
+      },
+      {
+        id: 55,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Easy debugging",
+        question: "A developer wants to delete one task belonging to a particular user.",
+        code: "db.tasks.deleteOne({\n  userId: userId\n});",
+        questionSuffix: "There is an unexpected issue: the wrong task gets deleted when the user has multiple tasks. What is the best fix?",
+        options: [
+          "Use deleteMany() instead.",
+          "Add the task's unique _id to the filter.",
+          "Remove the filter.",
+          "Use updateOne() without a filter."
+        ],
+        correctAnswer: 1,
+        explanation: "Include the unique task _id to identify the intended task."
+      },
+
+      // ---------------------------------------------------------------
+      // Medium debugging (Q56–Q60)
+      // ---------------------------------------------------------------
+      {
+        id: 56,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Medium debugging",
+        question: "A developer wants to count tasks grouped by status. The aggregation returns one group containing all documents instead of separate groups.",
+        code: "db.tasks.aggregate([\n  {\n    $group: {\n      _id: \"status\",\n      total: { $sum: 1 }\n    }\n  }\n]);",
+        questionSuffix: "What is the bug?",
+        options: [
+          "$group cannot use _id.",
+          "The field reference is missing the $ prefix.",
+          "$sum cannot count documents.",
+          "$group must always follow $sort."
+        ],
+        correctAnswer: 1,
+        explanation: "Use _id: \"$status\" to reference the field value."
+      },
+      {
+        id: 57,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Medium debugging",
+        question: "A developer wants to retrieve tasks and their corresponding user information using $lookup.",
+        code: "db.tasks.aggregate([\n  {\n    $lookup: {\n      from: \"users\",\n      localField: \"userId\",\n      foreignField: \"_id\",\n      as: \"user\"\n    }\n  },\n  {\n    $match: {\n      \"user._id\": userId\n    }\n  }\n]);",
+        questionSuffix: "The developer expects the user to be a single embedded object rather than an array. What should be added?",
+        options: [
+          "$limit",
+          "$unwind",
+          "$bucket",
+          "$delete"
+        ],
+        correctAnswer: 1,
+        explanation: "$unwind converts the lookup result array into individual documents."
+      },
+      {
+        id: 58,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Medium debugging",
+        question: "A developer creates an index to improve task search performance, but MongoDB rejects the command.",
+        code: "db.tasks.createIndexes({\n  workspaceId: 1\n});",
+        questionSuffix: "What is the correct fix?",
+        options: [
+          "db.tasks.createIndex({\n  workspaceId: 1\n});",
+          "db.tasks.findIndex({\n  workspaceId: 1\n});",
+          "db.tasks.updateIndex({\n  workspaceId: 1\n});",
+          "db.tasks.insertIndex({\n  workspaceId: 1\n});"
+        ],
+        correctAnswer: 0,
+        explanation: "createIndex() creates one index using the specified key pattern."
+      },
+      {
+        id: 59,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Medium debugging",
+        question: "A developer wants to find all tasks with a deadline earlier than the current date. However, the query returns no results.",
+        code: "db.tasks.find({\n  dueDate: {\n    $gt: new Date()\n  }\n});",
+        questionSuffix: "The requirement is to find overdue tasks. What should be changed?",
+        options: [
+          "Replace $gt with $lt.",
+          "Replace $gt with $in.",
+          "Replace $gt with $push.",
+          "Remove dueDate from the query."
+        ],
+        correctAnswer: 0,
+        explanation: "$lt finds dates earlier than the current date."
+      },
+      {
+        id: 60,
+        sectionId: 3,
+        sectionName: "Debugging questions",
+        topicName: "Medium debugging",
+        question: "A developer wants to calculate the total number of assigned members across all tasks. The aggregation produces an incorrect count.",
+        code: "db.tasks.aggregate([\n  {\n    $group: {\n      _id: null,\n      totalMembers: {\n        $sum: \"$assignedMembers\"\n      }\n    }\n  }\n]);",
+        questionSuffix: "Assume assignedMembers is an array of user IDs. What is the correct solution?",
+        options: [
+          "Use $sort before $group.",
+          "Use $unwind on assignedMembers before $group, then count each resulting document.",
+          "Replace $sum with $push.",
+          "Use $limit before $group."
+        ],
+        correctAnswer: 1,
+        explanation: "$unwind the array before counting individual members."
       }
     ];
 
@@ -2316,7 +2723,7 @@
       studentName: "",
       currentQuestionIndex: 0,
       userAnswers: {}, // questionId -> optionIndex (0-3)
-      timerSeconds: 90 * 60, // 90 minutes
+      timerSeconds: EXAM_DURATION_MINUTES * 60, // 45 minutes
       timerInterval: null,
       isSubmitted: false,
       submissionTime: null,
@@ -2410,6 +2817,13 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatOptionHtml(optText) {
+      if (optText.includes('\n')) {
+        return '<pre class="option-code"><code>' + escapeHtml(optText) + '</code></pre>';
+      }
+      return escapeHtml(optText);
+    }
+
     function showScreen(screenKey) {
       Object.keys(screens).forEach(key => {
         if (key === screenKey) {
@@ -2423,7 +2837,7 @@
 
     /**
      * ================================================================
-     * COUNTDOWN TIMER (90 MINUTES)
+     * COUNTDOWN TIMER (45 MINUTES)
      * ================================================================
      */
     function startTimer() {
@@ -2455,7 +2869,7 @@
 
     function autoSubmitOnTimeout() {
       if (STATE.isSubmitted) return;
-      alert("Time has reached 90:00. Your examination will now submit automatically.");
+      alert("Time has reached " + EXAM_DURATION_MINUTES + ":00. Your examination will now submit automatically.");
       finalizeExamSubmission();
     }
 
@@ -2478,7 +2892,7 @@
         btn.className = 'palette-btn';
         btn.id = 'palette-btn-' + idx;
         btn.textContent = idx + 1;
-        btn.title = 'Question ' + (idx + 1) + ' (' + q.sectionName + ')';
+        btn.title = 'Question ' + (idx + 1) + ' (' + q.sectionName + (q.topicName ? ' • ' + q.topicName : '') + ')';
 
         btn.addEventListener('click', () => {
           navigateToQuestion(idx);
@@ -2493,7 +2907,7 @@
       STATE.currentQuestionIndex = index;
       const q = QUESTIONS[index];
 
-      dom.qSectionBadge.textContent = "Section " + q.sectionId + ": " + q.sectionName;
+      dom.qSectionBadge.textContent = "Section " + q.sectionId + " — " + q.sectionName + (q.topicName ? " • " + q.topicName : "");
       dom.qNumberBadge.textContent = "Question " + (index + 1) + " of " + QUESTIONS.length;
       dom.qPrompt.textContent = q.question;
 
@@ -2526,7 +2940,7 @@
 
         card.innerHTML = 
           '<div class="option-letter">' + letters[optIdx] + '</div>' +
-          '<div class="option-text">' + escapeHtml(optText) + '</div>';
+          '<div class="option-text">' + formatOptionHtml(optText) + '</div>';
 
         card.addEventListener('click', () => {
           selectAnswer(q.id, optIdx);
@@ -2616,7 +3030,7 @@
         dom.modalWarningBox.textContent = "You have " + unansweredCount + " unanswered question(s). You can return to answer them or submit your examination now.";
       } else {
         dom.modalWarningBox.className = "modal-alert ready";
-        dom.modalWarningBox.textContent = "Excellent! You have answered all 40 questions. Ready to submit?";
+        dom.modalWarningBox.textContent = "Excellent! You have answered all " + QUESTIONS.length + " questions. Ready to submit?";
       }
 
       dom.submissionModal.classList.add('active');
@@ -2652,13 +3066,15 @@
     /**
      * ================================================================
      * EVALUATION & SCORING LOGIC
-     * 40 Questions × 2.5 Marks = 100 Marks. Pass = 60%.
+     * 60 Questions × 1 Mark = 60 Marks. Pass = 60% (36 Marks).
      * ================================================================
      */
     function evaluateExamination() {
       let correctCount = 0;
       let incorrectCount = 0;
       let unansweredCount = 0;
+
+      const totalMarks = QUESTIONS.length * MARKS_PER_QUESTION;
 
       const sectionScores = {};
       SECTIONS.forEach(sec => {
@@ -2667,7 +3083,7 @@
           total: sec.count,
           correct: 0,
           marksObtained: 0,
-          maxMarks: sec.count * 2.5
+          maxMarks: sec.count * MARKS_PER_QUESTION
         };
       });
 
@@ -2683,7 +3099,7 @@
           correctCount++;
           status = "correct";
           sectionScores[q.sectionId].correct++;
-          sectionScores[q.sectionId].marksObtained += 2.5;
+          sectionScores[q.sectionId].marksObtained += MARKS_PER_QUESTION;
         } else {
           incorrectCount++;
           status = "incorrect";
@@ -2697,8 +3113,8 @@
         });
       });
 
-      const marksObtained = correctCount * 2.5;
-      const percentage = (marksObtained / 100) * 100;
+      const marksObtained = correctCount * MARKS_PER_QUESTION;
+      const percentage = (marksObtained / totalMarks) * 100;
       const isPassed = percentage >= 60.0;
 
       const sectionSummaries = Object.keys(sectionScores).map(secId => {
@@ -2719,6 +3135,7 @@
         studentName: STATE.studentName,
         examTitle: "Database & MongoDB — Week 1 (Assessment 1)",
         totalQuestions: QUESTIONS.length,
+        totalMarks: totalMarks,
         correctCount: correctCount,
         incorrectCount: incorrectCount,
         unansweredCount: unansweredCount,
@@ -2743,7 +3160,7 @@
     function renderResultScreen(res) {
       dom.resStudentName.textContent = res.studentName;
       dom.resTimestamp.textContent = res.submissionTimeFormatted;
-      dom.resTotalScore.textContent = res.marksObtained.toFixed(1);
+      dom.resTotalScore.textContent = String(res.marksObtained);
 
       if (res.isPassed) {
         dom.resStatusBadge.className = "status-pill-big passed";
@@ -2754,7 +3171,7 @@
       }
 
       dom.resPercentage.textContent = res.percentage.toFixed(1) + "%";
-      dom.resCorrectCount.textContent = res.correctCount + " (" + (res.correctCount * 2.5).toFixed(1) + " pts)";
+      dom.resCorrectCount.textContent = res.correctCount + " (" + res.marksObtained + " pts)";
       dom.resIncorrectCount.textContent = res.incorrectCount;
       dom.resUnansweredCount.textContent = res.unansweredCount;
 
@@ -2762,7 +3179,7 @@
       dom.filterIncorrectCount.textContent = res.incorrectCount;
       dom.filterUnansweredCount.textContent = res.unansweredCount;
 
-      // Topic-wise analysis
+      // Section-wise analysis
       dom.topicsBreakdownContainer.innerHTML = "";
       res.sectionSummaries.forEach(sec => {
         const row = document.createElement('div');
@@ -2770,7 +3187,7 @@
         row.innerHTML = 
           '<div class="topic-meta">' +
             '<span class="topic-name">' + escapeHtml(sec.name) + '</span>' +
-            '<span class="topic-score">' + sec.correct + '/' + sec.total + ' Correct (' + sec.marksObtained.toFixed(1) + '/' + sec.maxMarks.toFixed(1) + ' Marks) — <strong>' + sec.percentage + '%</strong></span>' +
+            '<span class="topic-score">' + sec.correct + '/' + sec.total + ' Correct (' + sec.marksObtained + '/' + sec.maxMarks + ' Marks) — <strong>' + sec.percentage + '%</strong></span>' +
           '</div>' +
           '<div class="topic-progress-track">' +
             '<div class="topic-progress-fill" style="width: ' + sec.percentage + '%;"></div>' +
@@ -2788,7 +3205,7 @@
       dom.reviewList.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
 
-      breakdown.forEach((item, idx) => {
+      breakdown.forEach((item) => {
         if (filter !== "all" && item.status !== filter) {
           return;
         }
@@ -2799,11 +3216,11 @@
 
         let statusBadge = "";
         if (item.status === "correct") {
-          statusBadge = '<span class="badge badge-success"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Correct (+2.5)</span>';
+          statusBadge = '<span class="badge badge-success"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Correct (+1)</span>';
         } else if (item.status === "incorrect") {
-          statusBadge = '<span class="badge badge-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Incorrect (0.0)</span>';
+          statusBadge = '<span class="badge badge-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Incorrect (0)</span>';
         } else {
-          statusBadge = '<span class="badge badge-warning">Unanswered (0.0)</span>';
+          statusBadge = '<span class="badge badge-warning">Unanswered (0)</span>';
         }
 
         let optionsHtml = "";
@@ -2813,20 +3230,20 @@
 
           if (optIdx === q.correctAnswer) {
             optClass += " correct";
-            badgeText = '<span style="margin-left: auto; color: var(--green-700); font-size: 0.75rem; font-weight: 700;">✓ CORRECT ANSWER</span>';
+            badgeText = '<span style="margin-left: auto; flex-shrink: 0; color: var(--green-700); font-size: 0.75rem; font-weight: 700;">✓ CORRECT ANSWER</span>';
           }
 
           if (item.selectedAnswer === optIdx && !item.isCorrect) {
             optClass += " user-selected-wrong";
-            badgeText = '<span style="margin-left: auto; color: var(--red-600); font-size: 0.75rem; font-weight: 700;">✗ YOUR SELECTION</span>';
+            badgeText = '<span style="margin-left: auto; flex-shrink: 0; color: var(--red-600); font-size: 0.75rem; font-weight: 700;">✗ YOUR SELECTION</span>';
           } else if (item.selectedAnswer === optIdx && item.isCorrect) {
-            badgeText = '<span style="margin-left: auto; color: var(--green-700); font-size: 0.75rem; font-weight: 700;">✓ YOUR SELECTION & CORRECT</span>';
+            badgeText = '<span style="margin-left: auto; flex-shrink: 0; color: var(--green-700); font-size: 0.75rem; font-weight: 700;">✓ YOUR SELECTION & CORRECT</span>';
           }
 
           optionsHtml += 
             '<div class="' + optClass + '">' +
               '<div class="option-letter" style="width: 24px; height: 24px; font-size: 0.75rem;">' + letters[optIdx] + '</div>' +
-              '<div style="flex: 1;">' + escapeHtml(optText) + '</div>' +
+              '<div style="flex: 1; min-width: 0;">' + formatOptionHtml(optText) + '</div>' +
               badgeText +
             '</div>';
         });
@@ -2838,9 +3255,11 @@
           ? '<div style="font-size: 1rem; font-weight: 600; color: var(--text-navy-900); margin-bottom: 1.15rem;">' + escapeHtml(q.questionSuffix) + '</div>'
           : '';
 
+        const headerMeta = 'Q' + q.id + ' • ' + escapeHtml(q.sectionName) + (q.topicName ? ' • ' + escapeHtml(q.topicName) : '');
+
         card.innerHTML = 
           '<div class="review-card-header">' +
-            '<div><span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Q' + q.id + ' • ' + escapeHtml(q.sectionName) + '</span></div>' +
+            '<div><span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">' + headerMeta + '</span></div>' +
             '<div>' + statusBadge + '</div>' +
           '</div>' +
           '<div style="font-size: 1.05rem; font-weight: 600; color: var(--text-navy-900); margin-bottom: ' + (q.code ? '0.85rem' : '1.25rem') + ';">' +
@@ -2880,8 +3299,8 @@
       const templateParams = {
         student_name: results.studentName,
         exam_name: results.examTitle,
-        total_marks: "100",
-        score: results.marksObtained.toFixed(1),
+        total_marks: String(results.totalMarks),
+        score: String(results.marksObtained),
         percentage: results.percentage.toFixed(1) + "%",
         status: results.isPassed ? "PASSED" : "FAILED",
         correct_answers: results.correctCount,
@@ -2895,10 +3314,10 @@
         from_name: results.studentName,
         message: "Database & MongoDB — Week 1 (Assessment 1) Results:\n" +
                  "Candidate: " + results.studentName + "\n" +
-                 "Score: " + results.marksObtained.toFixed(1) + " / 100 (" + results.percentage.toFixed(1) + "%)\n" +
+                 "Score: " + results.marksObtained + " / " + results.totalMarks + " (" + results.percentage.toFixed(1) + "%)\n" +
                  "Status: " + (results.isPassed ? "PASSED" : "FAILED") + "\n" +
                  "Correct: " + results.correctCount + ", Incorrect: " + results.incorrectCount + ", Unanswered: " + results.unansweredCount + "\n\n" +
-                 "Topic Breakdown:\n" + topicText + "\n\n" +
+                 "Section Breakdown:\n" + topicText + "\n\n" +
                  "Submitted: " + results.submissionTimeFormatted
       };
 
@@ -3041,7 +3460,7 @@
           STATE.studentName = "";
           STATE.currentQuestionIndex = 0;
           STATE.userAnswers = {};
-          STATE.timerSeconds = 90 * 60;
+          STATE.timerSeconds = EXAM_DURATION_MINUTES * 60;
           STATE.isSubmitted = false;
           STATE.submissionTime = null;
           STATE.evaluatedResults = null;
