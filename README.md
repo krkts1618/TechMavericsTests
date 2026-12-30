@@ -1,16 +1,16 @@
 # TechMavericsTests
 
-A complete, professional online examination website for **Database & MongoDB — Week 1 (Assessment 1)**, built using clean HTML5, CSS3, and vanilla JavaScript in a single, lightweight static architecture.
+A complete, professional online examination website for **HTML5 — Technical Assessment**, built using clean HTML5, CSS3, and vanilla JavaScript in a single, lightweight static architecture.
 
 ---
 
 ## 📋 Assessment Overview
 
-- **Title:** Database & MongoDB — Week 1 (Assessment 1)
-- **Total Questions:** 60 Multiple-Choice Questions
-- **Total Marks:** 60 Marks (1 mark per correct answer)
+- **Title:** HTML5 — Technical Assessment
+- **Total Questions:** 40 Multiple-Choice Questions
+- **Total Marks:** 40 Marks (1 mark per correct answer)
 - **Time Limit:** 45 Minutes (2700 seconds) live countdown
-- **Pass Threshold:** 60% (36 / 60 Marks)
+- **Pass Threshold:** 60% (24 / 40 Marks)
 - **Negative Marking:** None (0 marks for incorrect or skipped answers)
 - **Question Layout:** 4 options per question (A, B, C, D) with single choice selection
 
@@ -18,27 +18,13 @@ A complete, professional online examination website for **Database & MongoDB —
 
 ## 📚 Curriculum & Section Breakdown
 
-The 60 questions are organized into 3 structured sections:
+The 40 questions are organized into 2 structured sections:
 
-1. **Section 1 — Conceptual questions (Q1–Q30):**
-   - Topic 1: Database fundamentals (Q1–Q4)
-   - Topic 2: Database design (Q5–Q8)
-   - Topic 3: MongoDB schema design (Q9–Q12)
-   - Topic 4: Normalization (Q13–Q15)
-   - Topic 5: MongoDB CRUD (Q16–Q18)
-   - Topic 6: MongoDB operators (Q19–Q21)
-   - Topic 7: Aggregation pipelines (Q22–Q25)
-   - Topic 8: Indexing fundamentals (Q26–Q30)
+1. **Section 1: Easy (Q1–Q20):**
+   - HTML basics, document structure (`<!DOCTYPE html>`, `<head>`, `<title>`, `<body>`), headings (`<h1>`–`<h6>`), paragraphs, images (`<img>`, `src`), hyperlinks (`<a>`, `href`), lists (`<ul>`, `<li>`), line/thematic breaks (`<br>`, `<hr>`), tables (`<tr>`, `<td>`), semantic emphasis (`<strong>`), and forms/inputs (`<form>`, `type="password"`).
 
-2. **Section 2 — Application-oriented questions (Q31–Q50):**
-   - Topic 1: Database fundamentals and design (Q31–Q34)
-   - Topic 2: MongoDB CRUD and operators (Q35–Q40)
-   - Topic 3: Aggregation pipelines (Q41–Q45)
-   - Topic 4: Indexing and query performance (Q46–Q50)
-
-3. **Section 3 — Debugging questions (Q51–Q60):**
-   - Easy debugging (Q51–Q55)
-   - Medium debugging (Q56–Q60)
+2. **Section 2: Medium (Q21–Q40):**
+   - Accessibility (`alt`), link targets (`target="_blank"`), multimedia (`<video>`, `controls`), semantic layout (`<main>`, `<nav>`), form grouping (`<fieldset>`, `<legend>`), HTML5 input types & attributes (`type="date"`, `required`, `<label>`, `method`, `placeholder`, `<select>`, `<option>`), stylesheets & metadata (`<link rel="stylesheet">`, `<meta>`), script `defer`, `<svg>`, and `id` vs. `class`.
 
 ---
 
@@ -53,10 +39,10 @@ This project integrates the official **EmailJS Browser SDK** to automatically di
 
 ### Payload Parameters Dispatched:
 - `student_name`: Candidate's legal name
-- `exam_name`: "Database & MongoDB — Week 1 (Assessment 1)"
-- `total_marks`: "60"
-- `score`: Total marks obtained (e.g., `52`)
-- `percentage`: Percentage score (e.g., `86.7%`)
+- `exam_name`: "HTML5 — Technical Assessment"
+- `total_marks`: "40"
+- `score`: Total marks obtained (e.g., `34`)
+- `percentage`: Percentage score (e.g., `85.0%`)
 - `status`: `"PASSED"` or `"FAILED"`
 - `correct_answers`: Correct response count
 - `incorrect_answers`: Incorrect response count
@@ -75,7 +61,7 @@ Because this application is a lightweight, zero-dependency static site consistin
 1. Push this repository to GitHub:
    ```bash
    git add index.html README.md
-   git commit -m "Update exam to 60 questions and 45-minute timer"
+   git commit -m "Update exam to HTML5 Technical Assessment (40 questions, 45 mins)"
    git push -u origin main
    ```
 2. Go to **[vercel.com](https://vercel.com)** and sign in with GitHub.
